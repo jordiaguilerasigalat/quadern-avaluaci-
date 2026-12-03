@@ -345,7 +345,7 @@ function renderRfDetalleHTML(root){
         <label style="font-size:12.5px;color:var(--mut);font-weight:500;flex:1">Calificación obtenida
           <input class="in" style="width:100%;margin-top:4px" placeholder="Ej. 6" value="${esc(trim.calificacion||"")}" onchange="rfrpSetTrimCampo('rf',${idx},'calificacion',this.value)">
         </label>
-        <label style="font-size:12.5px;color:var(--mut);font-weight:500;flex:1">Valoración de ${TRIMESTRES[idx].toLowerCase()}
+        <label style="font-size:12.5px;color:var(--mut);font-weight:500;flex:1">Valoració de la ${TRIMESTRES[idx].toLowerCase()}
           <select class="in" style="width:100%;margin-top:4px;color:${vinfo.color}" onchange="rfrpSetTrimCampo('rf',${idx},'valoracion',this.value)">
             ${RFRP_VALORACION_PN.map(v=>`<option value="${v.id}" ${trim.valoracion===v.id?"selected":""}>${v.label}</option>`).join("")}
           </select>

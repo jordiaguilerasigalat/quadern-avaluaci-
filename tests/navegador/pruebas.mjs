@@ -2355,4 +2355,34 @@ export const PRUEBAS = [
     t.ok(/Les meues programacions en el Quadern/.test(r.bib) && /Gestionar les programacions/.test(r.bib), 'la Biblioteca mostra les meues programacions i el botó per a gestionar-les', '');
     t.ok(!p.errores.length, 'sin errores de JavaScript', p.errores.slice(0, 3).join('; '));
   } },
+  { nombre: 'auditoria-informes-cobertura', descripcion: 'Auditoria 1-5: textos del currículum complets, informe de grup final en valencià, Cobertura sense quaderns NESE, Pla de reforç i Punts extra en valencià', async fn(t) {
+    const p = await nuevaPagina(t.contexto);
+    const ids = await cuadernoConGrupo(p, t.url);
+    const r = await p.evaluate(ids => {
+      const out = {};
+      const crit = (k, id) => CATALOGOS[k].ces.flatMap(ce => ce.criterios).find(c => c.id === id).texto;
+      out.ce11 = ['FiQ_2ESO', 'FiQ_3ESO', 'FiQ_4ESO'].map(k => CATALOGOS[k].ces.find(ce => ce.id === 'CE11').titulo);
+      out.c26 = crit('FiQ_3ESO', '2.6'); out.c74 = crit('FiQ_3ESO', '7.4');
+      const g = state.grupos[0], c1 = getCatalogo(g.catalogoKey).ces[0].criterios[0].id;
+      g.actividades = [
+        { id: 'a1', nombre: 'Pràctica comuna', tipo: TIPOS[0], trimestre: 0, bloqueId: g.bloques[0].id, criterios: [{ critId: c1, peso: 100 }] },
+        { id: 'q1', nombre: 'Quadern NESE · Tasca X', quadernNese: 'pn1', quadernAlumne: ids[1], tipo: TIPOS[0], trimestre: 0, bloqueId: g.bloques[0].id, criterios: [{ critId: c1, peso: 100 }] }];
+      g.notas = { [ids[0]]: { a1: { [c1]: 7 } }, [ids[1]]: { a1: { [c1]: 6 }, q1: { [c1]: 8 } } };
+      out.unaSola = coberturaTrim(g, 0).unaSola.includes(c1);
+      state.ui.appMode = 'grupo'; state.ui.tab = 'cobertura'; state.ui.trim = 0; save(); render();
+      out.cob = document.getElementById('tabContent').innerText;
+      window._capturaInforme = []; exportarInformeGrupo('final');
+      out.inf = window._capturaInforme.map(x => x.titulo + ' ' + x.bodyHtml).join(' '); window._capturaInforme = null;
+      out.cc = RFRP_CC_LEGEND.map(x => x.nombre).join('|') + rfrpCeLegendHTML() + RFRP_MOTIVOS.map(x => x.label).join('|') + RFRP_VALORACION_PN[0].label;
+      abrirExtrasEvaluacion(0); out.extra = document.querySelector('.modal-overlay').innerText;
+      return out;
+    }, ids);
+    t.ok(r.ce11.every(x => /lloc en el nostre entorn físic/.test(x)), 'la CE11 de 2n, 3r i 4t ESO està completa', r.ce11.join(' / '));
+    t.ok(!/lecció de la situació problemàtica/.test(r.c26) && /discrepàncies\.$/.test(r.c26) && /elèctriques\.$/.test(r.c74), 'criteris 2.6 i 7.4 de 3r ESO sense text sobrant', r.c26.slice(-40) + ' · ' + r.c74.slice(-40));
+    t.ok(r.unaSola && /Avaluat|Evaluado|1 sola|Eval\. 1/.test(r.cob) && !/Tasca X/.test(r.cob), 'la Cobertura no compta el quadern NESE d\'un alumne/a com a evidència del grup');
+    t.ok(/Avaluació final · curs complet/.test(r.inf) && /1a av\./.test(r.inf) && !/Evaluación final · curso completo|ª ev\.|<th>Calificación<\/th>/.test(r.inf), 'informe de grup final: capçaleres compostes en valencià (la resta la traduïx el diccionari)', (r.inf.match(/.{0,60}(Evaluación final · curso completo|ª ev\.|<th>Calificación<\/th>|<th>Alumno\/a<\/th>).{0,30}/) || ['sense 1a av.'])[0]);
+    t.ok(!/Competencia |Leyenda|Falta de motivación|Sin valorar/.test(r.cc) && /Competència en comunicació lingüística/.test(r.cc), 'llegenda i opcions del Pla de reforç en valencià');
+    t.ok(!/Se suman|evaluación|media de los/.test(r.extra), 'Punts extra de l\'avaluació sense castellà', r.extra.slice(0, 200));
+    t.ok(!p.errores.length, 'sin errores de JavaScript', p.errores.slice(0, 3).join('; '));
+  } },
 ];
