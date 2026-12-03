@@ -205,7 +205,7 @@ function renderResultados(grupo){
       <div class="flex res-barra" style="gap:8px;flex-wrap:wrap;align-items:center">
         <select class="in" id="repGrupoSel" style="padding:6px 9px" title="Avaluació de la taula i dels informes (és la mateixa que la de dalt; ací també pots triar la final)" onchange="resTriarAvaluacio(this.value)">
           ${TRIMESTRES.map((t,i)=>`<option value="${i}" ${i===state.ui.trim&&state.ui.resInfFinal!==true?"selected":""}>${t}</option>`).join("")}
-          <option value="final" ${state.ui.resInfFinal===true?"selected":""}>Evaluación final (curso completo)</option>
+          <option value="final" ${state.ui.resInfFinal===true?"selected":""}>Avaluació final (curs complet)</option>
         </select>
         <details class="res-menu">
           <summary class="btn">🖨️ Informes ▾</summary>

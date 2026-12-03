@@ -75,7 +75,7 @@ function evolucionAprobadosHTML(grupo){
   </div>`;
 }
 function evolucionMediaGrupoHTML(grupo){
-  const etiquetas=["1ª ev.","2ª ev.","3ª ev."];
+  const etiquetas=["1a av.","2a av.","3a av."];
   const valores=[0,1,2].map(t=>{
     const notas=grupo.alumnos.map(al=>notaTrimestre(grupo,al.id,t)).filter(v=>v!=null);
     const media=notas.length? notas.reduce((a,b)=>a+b,0)/notas.length : null;
@@ -201,7 +201,7 @@ function renderResumen(grupo){
   </div>
   ${cards}
   <div class="card" style="border-color:var(--accent)">
-    <h2 style="font-size:15.5px">Evaluación final · curso completo</h2>
+    <h2 style="font-size:15.5px">Avaluació final · curs complet</h2>
     <div style="font-size:12.5px;color:var(--mut);margin-bottom:2px">Aprovats i suspesos (nota final, mitjana ponderada de les tres avaluacions)</div>
     ${barraAprobadosHTML(rf)}
     <div style="margin-top:12px">
@@ -258,7 +258,7 @@ function resumenInformeFinalHTML(grupo){
     <h2>Resumen de resultados · evaluación final</h2>
     ${barraAprobadosHTML(rf,{print:true})}
     <div style="margin:8px 0 0">${sdaResumenTextoNuevo(sdaResumenCurso,{print:true})}
-      <span style="font-size:12px;color:#777">(curso completo)</span></div>
+      <span style="font-size:12px;color:#777">(curs complet)</span></div>
 
     <h2>Propuestas de mejora</h2>
     ${propuestas}

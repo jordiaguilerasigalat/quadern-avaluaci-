@@ -332,7 +332,7 @@ function svgRadarCC(ejes){
   </svg>`;
 }
 function graficoEvolucionNotaHTML(grupo,al,periodoActivo){
-  const etiquetas=["1ª ev.","2ª ev.","3ª ev."];
+  const etiquetas=["1a av.","2a av.","3a av."];
   const valores=[0,1,2].map(t=>({label:etiquetas[t],value:notaTrimestre(grupo,al.id,t),activo:periodoActivo===t}));
   valores.push({label:"Final",value:notaFinal(grupo,al.id),activo:periodoActivo==="final"});
   return svgBarNotas(valores);
@@ -404,7 +404,7 @@ function dsgReportCSS(){
 function informeDetalladoBodyHTML(grupo,al,periodo,opts){
   opts=opts||{};
   const cat=getCatalogo(grupo.catalogoKey);
-  const periodoLabel=periodo==="final"?"Evaluación final (curso completo)":TRIMESTRES[periodo];
+  const periodoLabel=periodo==="final"?"Avaluació final (curs complet)":TRIMESTRES[periodo];
   const notaC=periodo==="final"?notaFinal(grupo,al.id):notaTrimestre(grupo,al.id,periodo);
   const fechaLarga=new Date().toLocaleDateString("ca-ES",{day:"numeric",month:"long",year:"numeric"});
   return `<div class="dsg-report"${opts.pageBreak?' style="page-break-before:always;break-before:page"':''}>
@@ -441,7 +441,7 @@ window.exportarInformeDetallado=(alId,periodo)=>{
 };
 function informesDetalladosPortadaHTML(grupo,alumnos,periodo){
   const cat=getCatalogo(grupo.catalogoKey);
-  const periodoLabel=periodo==="final"?"Evaluación final (curso completo)":TRIMESTRES[periodo];
+  const periodoLabel=periodo==="final"?"Avaluació final (curs complet)":TRIMESTRES[periodo];
   const fechaLarga=new Date().toLocaleDateString("ca-ES",{day:"numeric",month:"long",year:"numeric"});
   const filas=alumnos.map(al=>{
     const v=periodo==="final"?notaFinal(grupo,al.id):notaTrimestre(grupo,al.id,periodo);
@@ -467,7 +467,7 @@ window.exportarInformesDetalladosTodos=periodo=>{
   const partes=conNota.map(al=>informeDetalladoBodyHTML(grupo,al,p,{pageBreak:true}));
   const portada=generarPortadaHTML(`Informes detallados — ${grupo.nombre}`,
     [`${esc(cat.materia)} · ${esc(cat.curso)}`,
-     `<strong>${esc(p==="final"?"Evaluación final (curso completo)":periodoLabel)}</strong>`,
+     `<strong>${esc(p==="final"?"Avaluació final (curs complet)":periodoLabel)}</strong>`,
      `Curso escolar: <strong>${esc(cursoEscolarEfectivo(null))}</strong>`,
      profesorNombreEfectivo(null)?`Elaborado por: <strong>${esc(profesorNombreEfectivo(null))}</strong>`:""], []);
   abrirVentanaInforme(`Informes detallados · ${grupo.nombre} · ${periodoLabel}`, dsgReportCSS()+portadaResumen+partes.join(""), {portada});

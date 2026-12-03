@@ -121,7 +121,7 @@ const NESE_CE_ESO_FQ={
  "CE8": "Distingir les diferents manifestacions de l’energia i identificar les seues formes de transmissió i la seua conservació i dissipació en contextos pròxims.",
  "CE9": "Identificar i caracteritzar les substàncies a partir de les seues propietats físiques per a relacionar els materials del nostre entorn amb l’ús que se’n fa.",
  "CE10": "Caracteritzar els canvis químics com a transformació d’unes substàncies en altres de diferents, i reconéixer la importància de les transformacions químiques en activitats i processos quotidians.",
- "CE11": "Identificar les interaccions com a causa de les transformacions que tenen."
+ "CE11": "Identificar les interaccions com a causa de les transformacions que tenen lloc en el nostre entorn físic per a poder intervindre en aquest modificant les condicions que ens permeten una millora en les nostres condicions de vida."
 };
 const NESE_CE={ "1":NESE_CE_ESO_FQ, "2":NESE_CE_ESO_FQ, "3":NESE_CE_ESO_FQ, "4":NESE_CE_ESO_FQ, "5":NESE_CE_ESO_FQ };
 /* Etiquetes de cada model de pla NESE (nivell de competència curricular de referència). */
@@ -454,7 +454,7 @@ const RFRP_MODELOS={
        "trabajado": false
       },
       {
-       "texto": "2.6. Participar en equips de treball per a resoldre els problemes plantejats, donar suport a companys i companyes, demostrant empatia i reconeixent les seues aportacions, i utilitzar el diàleg igualitari per a resoldre conflictes i discrepàncies. lecció de la situació problemàtica, que serà.",
+       "texto": "2.6. Participar en equips de treball per a resoldre els problemes plantejats, donar suport a companys i companyes, demostrant empatia i reconeixent les seues aportacions, i utilitzar el diàleg igualitari per a resoldre conflictes i discrepàncies.",
        "trabajado": false
       }
      ]
@@ -562,7 +562,7 @@ const RFRP_MODELOS={
        "trabajado": false
       },
       {
-       "texto": "7.4. Utilitzar esquemes/dibuixos en els quals s’indique la distribució de càrregues per a explicar els fenòmens d’atracció/repulsió elèctriques. o.",
+       "texto": "7.4. Utilitzar esquemes/dibuixos en els quals s’indique la distribució de càrregues per a explicar els fenòmens d’atracció/repulsió elèctriques.",
        "trabajado": false
       }
      ]
@@ -1044,70 +1044,61 @@ const RFRP_CE_LEGEND=[
  },
  {
   "ce": "CE11",
-  "enunciado": "Identificar les interaccions com a causa de les transformacions que tenen."
+  "enunciado": "Identificar les interaccions com a causa de les transformacions que tenen lloc en el nostre entorn físic per a poder intervindre en aquest modificant les condicions que ens permeten una millora en les nostres condicions de vida."
  }
 ];
-const RFRP_CC_LEGEND=[
-  { sigla:"CCL", nombre:"Competencia en comunicación lingüística" },
-  { sigla:"CP", nombre:"Competencia plurilingüe" },
-  { sigla:"STEM", nombre:"Competència matemàtica i competència en ciència, tecnologia i enginyeria" },
-  { sigla:"CD", nombre:"Competencia digital" },
-  { sigla:"CPSAA", nombre:"Competencia personal, social y de aprender a aprender" },
-  { sigla:"CC", nombre:"Competencia ciudadana" },
-  { sigla:"CE", nombre:"Competencia emprendedora" },
-  { sigla:"CCEC", nombre:"Competencia en conciencia y expresión culturales" },
-];
+const RFRP_CC_LEGEND=Object.keys(COMP_CLAVE).map(sigla=>({sigla,nombre:COMP_CLAVE[sigla]}));
 function rfrpCeLegendHTML(){
   return `<div class="card">
-  <h2 style="font-size:14.5px">Leyenda — Competencias específicas</h2>
+  <h2 style="font-size:14.5px">Llegenda: competències específiques</h2>
   <div class="grid" style="gap:5px;margin-top:6px">
     ${RFRP_CE_LEGEND.map(l=>`<div style="font-size:12px;line-height:1.45"><strong>${l.ce}</strong> — ${esc(l.enunciado)}</div>`).join("")}
   </div>
-  <h2 style="font-size:14.5px;margin-top:16px">Leyenda — Competencias clave</h2>
+  <h2 style="font-size:14.5px;margin-top:16px">Llegenda: competències clau</h2>
   <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:5px;margin-top:6px">
     ${RFRP_CC_LEGEND.map(l=>`<div style="font-size:12px"><strong>${l.sigla}</strong> — ${esc(l.nombre)}</div>`).join("")}
   </div>
 </div>`;
 }
 function rfrpCeLegendPrintHTML(){
-  return `<h2>Leyenda — Competencias específicas</h2>
+  return `<h2>Llegenda: competències específiques</h2>
     <table><tbody>
     ${RFRP_CE_LEGEND.map(l=>`<tr><th style="width:50px">${l.ce}</th><td style="font-size:12px">${esc(l.enunciado)}</td></tr>`).join("")}
     </tbody></table>
-    <h2>Leyenda — Competencias clave</h2>
+    <h2>Llegenda: competències clau</h2>
     <table><tbody>
     ${RFRP_CC_LEGEND.map(l=>`<tr><th style="width:70px">${l.sigla}</th><td style="font-size:12px">${esc(l.nombre)}</td></tr>`).join("")}
     </tbody></table>`;
 }
 const RFRP_MOTIVOS=[
-  {id:"absentismo",label:"Absentismo"},
-  {id:"dificultadesAprendizaje",label:"Dificultades de aprendizaje"},
-  {id:"enfermedad",label:"Enfermedad"},
-  {id:"problematicaSociofamiliar",label:"Problemática sociofamiliar"},
-  {id:"faltaMotivacion",label:"Falta de motivación"},
-  {id:"faltaTrabajoEstudio",label:"Falta de trabajo y estudio"},
-  {id:"otros",label:"Otros"}
+  {id:"absentismo",label:"Absentisme"},
+  {id:"dificultadesAprendizaje",label:"Dificultats d'aprenentatge"},
+  {id:"enfermedad",label:"Malaltia"},
+  {id:"problematicaSociofamiliar",label:"Problemàtica sociofamiliar"},
+  {id:"faltaMotivacion",label:"Falta de motivació"},
+  {id:"faltaTrabajoEstudio",label:"Falta de treball i estudi"},
+  {id:"otros",label:"Altres"}
 ];
 const RP_MEDIDAS_II=[
-  {id:"multinivel",label:"Programaciones didácticas multinivel"},
-  {id:"actividadesRefuerzo",label:"Actividades de refuerzo"},
-  {id:"trabajoCooperativo",label:"Trabajo cooperativo"},
-  {id:"ajusteEvaluacion",label:"Ajuste de procedimientos e instrumentos de evaluación"},
-  {id:"docenciaCompartida",label:"Docencia compartida"},
-  {id:"otros",label:"Otros"}
+  {id:"multinivel",label:"Programacions didàctiques multinivell"},
+  {id:"actividadesRefuerzo",label:"Activitats de reforç"},
+  {id:"trabajoCooperativo",label:"Treball cooperatiu"},
+  {id:"ajusteEvaluacion",label:"Ajust de procediments i instruments d'avaluació"},
+  {id:"docenciaCompartida",label:"Docència compartida"},
+  {id:"otros",label:"Altres"}
 ];
 const RP_MEDIDAS_III=[
-  {id:"adecuacionPersonalizada",label:"Adecuación personalizada de las propuestas didácticas"},
-  {id:"acompanamientoPT",label:"Acompañamiento y soporte personalizado (PT)"},
-  {id:"ensenanzaIntensivaLenguas",label:"Enseñanza intensiva de las lenguas oficiales (alumnado recién llegado)"},
-  {id:"repiteProgramaPAC",label:"Repite con programa PAC"},
-  {id:"repiteProgramaPDC3",label:"Repite con programa PDC 3.º"},
-  {id:"repiteProgramaPDC4",label:"Repite con programa PDC 4.º"},
-  {id:"repiteProgramaFPB",label:"Repite con FPB"},
-  {id:"otros",label:"Otros"}
+  {id:"adecuacionPersonalizada",label:"Adequació personalitzada de les propostes didàctiques"},
+  {id:"acompanamientoPT",label:"Acompanyament i suport personalitzat (PT)"},
+  {id:"ensenanzaIntensivaLenguas",label:"Ensenyament intensiu de les llengües oficials (alumnat nouvingut)"},
+  {id:"repiteProgramaPAC",label:"Repetix amb programa PAC"},
+  {id:"repiteProgramaPDC3",label:"Repetix amb programa PDC 3r"},
+  {id:"repiteProgramaPDC4",label:"Repetix amb programa PDC 4t"},
+  {id:"repiteProgramaFPB",label:"Repetix amb FPB"},
+  {id:"otros",label:"Altres"}
 ];
 const RFRP_VALORACION_PN=[
-  {id:"",label:"— Sin valorar —",color:"var(--mut)"},
+  {id:"",label:"— Sense valorar —",color:"var(--mut)"},
   {id:"positiva",label:"Positiva",color:"#16a34a"},
   {id:"negativa",label:"Negativa",color:"#dc2626"}
 ];

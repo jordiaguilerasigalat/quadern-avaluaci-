@@ -83,7 +83,7 @@ function svgLineaEvolucion(categorias,valores){
 function memoriaEvolucionGrupoHTML(grupo){
   const m=[0,1,2].map(t=>memoriaMetricasGrupo(grupo,t));
   const pctAprob=m.map(x=> x.aprobados.total-x.aprobados.sc>0 ? Math.round(x.aprobados.ap/(x.aprobados.total-x.aprobados.sc)*100) : null);
-  const cats=["1ª ev.","2ª ev.","3ª ev."];
+  const cats=["1a av.","2a av.","3a av."];
   let html=`<div class="flex" style="gap:20px;flex-wrap:wrap;align-items:flex-start;margin-top:10px">
     <div><div style="font-size:12px;color:var(--mut);font-weight:600;margin-bottom:4px">% Aprobados (sobre calificados)</div>${svgLineaEvolucion(cats,pctAprob)}</div>
     <div><div style="font-size:12px;color:var(--mut);font-weight:600;margin-bottom:4px">Asistencia</div>${svgBarrasMultiserie(cats,[

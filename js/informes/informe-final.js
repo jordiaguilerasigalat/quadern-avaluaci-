@@ -113,8 +113,8 @@ window.exportarInformeGrupo=(modo)=>{
   const ccKeys=Object.keys(COMP_CLAVE).filter(cc=>idx.cat.ces.some(ce=>ce.cc.includes(cc)));
 
   if(esFinal){
-    tituloPeriodo="Evaluación final · curso completo";
-    cabNotas=`<th>Alumno/a</th><th>1ª ev.</th><th>2ª ev.</th><th>3ª ev.</th><th>Nota final</th><th>Calificación</th>${teQualitativaCE(grupo)?`<th>${ETQ_QUAL}</th>`:""}`;
+    tituloPeriodo="Avaluació final · curs complet";
+    cabNotas=`<th>Alumne/a</th><th>1a av.</th><th>2a av.</th><th>3a av.</th><th>Nota final</th><th>Qualificació</th>${teQualitativaCE(grupo)?`<th>${ETQ_QUAL}</th>`:""}`;
     filasAl=grupo.alumnos.map(a=>{
       const t0=notaTrimestre(grupo,a.id,0),t1=notaTrimestre(grupo,a.id,1),t2=notaTrimestre(grupo,a.id,2),f=notaFinal(grupo,a.id);
       return `<tr><td>${esc(a.nombre)}</td><td>${fmt(t0)}</td><td>${fmt(t1)}</td><td>${fmt(t2)}</td><td><strong>${fmt(f)}</strong></td><td>${pillCuant(f)}</td>${teQualitativaCE(grupo)?`<td>${pillQual(grupo,a.id,"final")}</td>`:""}</tr>`;}).join("");
@@ -147,11 +147,11 @@ window.exportarInformeGrupo=(modo)=>{
     }).join("");
   }
 
-  let asistConvTitulo="Asistencia y convivencia (curso completo hasta la fecha)", asistConvDesde=null, asistConvHasta=null;
+  let asistConvTitulo="Assistència i convivència (curs complet fins a la data)", asistConvDesde=null, asistConvHasta=null;
   if(!esFinal){
     const ft=grupo.fechasTrimestre&&grupo.fechasTrimestre[trim];
-    if(ft&&ft.inicio&&ft.fin){ asistConvDesde=ft.inicio; asistConvHasta=ft.fin; asistConvTitulo=`Asistencia y convivencia (${TRIMESTRES[trim].toLowerCase()}: ${fmt2(ft.inicio)} – ${fmt2(ft.fin)})`; }
-    else{ asistConvTitulo=`Asistencia y convivencia (curso completo — sin fechas indicadas para ${TRIMESTRES[trim].toLowerCase()} en Ajustes)`; }
+    if(ft&&ft.inicio&&ft.fin){ asistConvDesde=ft.inicio; asistConvHasta=ft.fin; asistConvTitulo=`Assistència i convivència (${TRIMESTRES[trim].toLowerCase()}: ${fmt2(ft.inicio)} – ${fmt2(ft.fin)})`; }
+    else{ asistConvTitulo=`Assistència i convivència (curs complet: no hi ha dates de la ${TRIMESTRES[trim].toLowerCase()} en Ajustos)`; }
   }
   const body=`
     <h1>Informe de grup${esFinal?" · final de curs":""}</h1>
@@ -172,6 +172,6 @@ window.exportarInformeGrupo=(modo)=>{
      `Curso escolar: <strong>${esc(cursoEscolarEfectivo(null))}</strong>`,
      profesorNombreEfectivo(null)?`Elaborado por: <strong>${esc(profesorNombreEfectivo(null))}</strong>`:""],
     ["Qualificació per continguts (quantitativa)","Media del grupo · competencias clave","Media del grupo · competencias específicas",asistConvTitulo]);
-  abrirVentanaInforme(`Informe de grupo · ${grupo.nombre} · ${tituloPeriodo}`,body,{portada});
+  abrirVentanaInforme(`Informe de grup · ${grupo.nombre} · ${tituloPeriodo}`,body,{portada});
 };
 

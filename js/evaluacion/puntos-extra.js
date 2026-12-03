@@ -74,8 +74,8 @@ function _extraVentana(tipo,clave,focoAlId){
   const explica=tipo==="act"
     ? `Se sumen a la nota de l'activitat${recuperacionesDe(grupo,act.id).length?" (després d'aplicar la recuperació)":""} i amb ella compten en el bloc i en l'avaluació. No se sumen amb NP ni Exempt.`
     : clave==="final"
-      ? "Se suman a la nota final de curso (la media de las evaluaciones, que ya llevan sus propios extras)."
-      : "Se suman a la nota de la evaluación (la media de los bloques). Con ella cuentan también en la nota final.";
+      ? "Se sumen a la nota final de curs (la mitjana de les avaluacions, que ja porten els seus extres)."
+      : "Se sumen a la nota de l'avaluació (la mitjana dels blocs) i amb ella compten també en la nota final.";
   const div=document.createElement("div"); div.className="modal-overlay";
   const filas=grupo.alumnos.map(al=>{
     const e=mapa[al.id]&&mapa[al.id][clave], b=base(al), m=tipo==="act"?marcaDe(grupo,al.id,act.id):"";

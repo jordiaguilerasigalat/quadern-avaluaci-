@@ -164,7 +164,8 @@ function novedadesHTML(){
   </div>`;
 }
 function coberturaTrim(grupo,trim){
-  const acts=grupo.actividades.filter(a=>a.trimestre===trim && !a.recupera);
+  /* Les tasques del Quadern NESE són d'un sol alumne/a: no són evidència del grup. */
+  const acts=grupo.actividades.filter(a=>a.trimestre===trim && !a.recupera && !a.quadernNese);
   const porCrit={};
   acts.forEach(a=>(a.criterios||[]).forEach(l=>{ (porCrit[l.critId]=porCrit[l.critId]||[]).push(a); }));
   const unaSola=Object.keys(porCrit).filter(cid=>porCrit[cid].length===1);
@@ -216,8 +217,9 @@ function renderCobertura(grupo){
   const idx=catIndex(grupo.catalogoKey);
 
   const actsByCrit = {};
-  grupo.actividades.forEach(a => {
-     a.criterios.forEach(l => {
+  /* Com en el resum de dalt: ni recuperacions ni tasques del Quadern NESE (són d'un sol alumne/a). */
+  grupo.actividades.filter(a=>!a.recupera && !a.quadernNese).forEach(a => {
+     (a.criterios||[]).forEach(l => {
         if(!actsByCrit[l.critId]) actsByCrit[l.critId] = [];
         actsByCrit[l.critId].push(a);
      });
