@@ -90,7 +90,7 @@ function bancComentarisHTML(grupo,al,trim){
       <button class="ghost small" style="border:1px solid var(--line)" aria-pressed="${gestio}" onclick="bancGestio(${!gestio})">${gestio?"✓ Fet":"✏️ Editar el banc"}</button>
     </div>
     <p class="sub" style="margin:6px 0 0;font-size:12px">${gestio?"Escriu {nom} o {avaluacio} i s'ompliran sols en inserir la frase.":"Toca una frase per a afegir-la on tens el cursor."}</p>
-    ${llista||'<p class="sub">No hi ha frases en aquesta categoria.</p>'}
+    ${llista||'<p class="sub">No hi ha frases en esta categoria.</p>'}
   </div>`;
   return {boto,panell};
 }
@@ -136,7 +136,7 @@ window.bancEditar=async id=>{
 };
 window.bancEsborrar=async id=>{
   const b=bancComentaris(), i=b.findIndex(x=>x.id===id); if(i<0) return;
-  if(!(await confirmar(`Esborrar aquesta frase del banc?\n\n«${b[i].text}»`,{ok:"Esborrar",peligro:true}))) return;
+  if(!(await confirmar(`Esborrar esta frase del banc?\n\n«${b[i].text}»`,{ok:"Esborrar",peligro:true}))) return;
   b.splice(i,1); save(); render();
 };
 /* Recorda on era el cursor i què hi havia seleccionat (en tocar un botó el quadre perd el focus). */

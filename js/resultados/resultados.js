@@ -19,7 +19,7 @@ const COM_TXT={
   va:{ev:["primera avaluació","segona avaluació","tercera avaluació"],
     nivel:{9:"{N} ha fet un treball excel·lent durant la {E}.",7:"{N} ha fet un bon treball durant la {E}.",6:"{N} ha tingut un rendiment satisfactori durant la {E}, encara que pot millorar.",5:"{N} ha assolit els aprenentatges bàsics de la {E}, però ha d'esforçar-se més per a consolidar-los.",0:"{N} encara no ha assolit els aprenentatges de la {E}."},
     fuerte:"Destaca especialment en la competència específica {C}.", debil:"Ha de millorar en la competència específica {C}.",
-    np:"És important que entregue totes les tasques i que es presente a les proves: en té {n} sense presentar aquest trimestre.",
+    np:"És important que entregue totes les tasques i que es presente a les proves: en té {n} sense presentar este trimestre.",
     faltas:"Les faltes d'assistència sense justificar ({n}) estan afectant el seu progrés.",
     cierre:{alto:"Enhorabona i a continuar així!",medio:"Amb constància pot millorar els seus resultats.",bajo:"L'animem a treballar de manera constant i a aprofitar les activitats de recuperació."}}
 };
@@ -49,17 +49,17 @@ function comentarioSugerido(grupo,al,trim,lang){
 window.comSugerir=async(alId,trim,lang)=>{
   const grupo=grupoActual(); const al=grupo&&grupo.alumnos.find(a=>a.id===alId); if(!al) return;
   const txt=comentarioSugerido(grupo,al,trim,lang);
-  if(!txt){ mostrarAviso(lang==="va"?"Encara no té nota en aquesta avaluació.":"Todavía no tiene nota en esta evaluación."); return; }
+  if(!txt){ mostrarAviso(lang==="va"?"Encara no té nota en esta avaluació.":"Todavía no tiene nota en esta evaluación."); return; }
   const ta=document.getElementById("resComentario");
   const actual=(ta?ta.value:al.comentariosEval[trim]||"").trim();
-  if(actual && !(await confirmar(`Ja té un comentari escrit. Vols substituir-lo per aquest esborrany?\n\n«${txt}»`,{ok:"Substituir",peligro:false}))) return;
+  if(actual && !(await confirmar(`Ja té un comentari escrit. Vols substituir-lo per este esborrany?\n\n«${txt}»`,{ok:"Substituir",peligro:false}))) return;
   al.comentariosEval[trim]=txt; save(); render();
   mostrarToast("✓ Esborrany escrit: revisa'l abans d'imprimir");
 };
 window.comSugerirGrupo=async(lang)=>{
   const grupo=grupoActual(); if(!grupo) return; const trim=state.ui.trim;
   const vacios=grupo.alumnos.filter(al=>!((al.comentariosEval||[])[trim]||"").trim() && notaTrimestre(grupo,al.id,trim)!=null);
-  if(!vacios.length){ mostrarAviso("Tot l'alumnat amb nota ja té comentari en aquesta avaluació (no se'n sobreescriu cap)."); return; }
+  if(!vacios.length){ mostrarAviso("Tot l'alumnat amb nota ja té comentari en esta avaluació (no se'n sobreescriu cap)."); return; }
   if(!(await confirmar(`Es redactarà un esborrany de comentari (${lang==="va"?"en valencià":"en castellà"}) per a ${vacios.length} alumne${vacios.length===1?"":"s"} amb nota i sense comentari en la ${TRIMESTRES[trim]}. Els comentaris ja escrits no es toquen.`,{ok:"Redactar",peligro:false}))) return;
   vacios.forEach(al=>{ al.comentariosEval[trim]=comentarioSugerido(grupo,al,trim,lang); });
   save(); render(); mostrarToast(`✓ ${vacios.length} esborranys escrits: revisa'ls abans d'imprimir`);
@@ -86,7 +86,7 @@ window.exportarParaTutoria=async()=>{
   const obj={formato:"cuaderno-a-tutoria",version:1,materia:(cat&&cat.materia)||"",curso:(cat&&cat.curso)||"",grupo:grupo.nombre,
     profesor:profesorNombreEfectivo?profesorNombreEfectivo(null):"",generado:new Date().toISOString(),regla:"Nota de acta; suspenso = acta < 5",alumnos};
   const limpio=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"").toLowerCase();
-  const ok=await guardarArchivo(new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}),`para-tutoria-${limpio(grupo.nombre)}-${limpio(obj.materia)}.json`);
+  const ok=await guardarArchivo(new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}),`per-a-tutoria-${limpio(grupo.nombre)}-${limpio(obj.materia)}.json`);
   if(ok) mostrarToast("✓ Archivo para la tutoría guardado. El tutor/a lo carga en Gestor de Tutoría → Gestión del Curso.");
 };
 /* ---- Vistes de la taula de tota la classe ----
@@ -98,7 +98,7 @@ function resVista(){ const v=state.ui.resVista; return v==="blocs"||v==="ce"? v 
 function resVistaBotonsHTML(grupo){
   const v=resVista(), qual=state.ui.resCEqual!==false;
   const b=(id,t)=>`<button class="${v===id?"btn":"ghost"} small" style="${v===id?"":"border:1px solid var(--line)"}" aria-pressed="${v===id}" onclick="setResVista('${id}')">${t}</button>`;
-  return `<div class="flex" role="group" aria-label="Què vols veure en la taula" style="gap:6px;margin-top:10px;flex-wrap:wrap;align-items:center">
+  return `<div class="flex" role="group" aria-label="Què vols vore en la taula" style="gap:6px;margin-top:10px;flex-wrap:wrap;align-items:center">
     ${b("notes","Notes i ITACA")}${b("blocs","Per blocs")}${b("ce","Per competències")}
     ${v==="ce"?`<span style="width:10px"></span><label style="display:flex;gap:5px;align-items:center;font-size:13px"><input type="radio" name="resCEqual" ${qual?"checked":""} onchange="setResCEqual(true)"> Qualitativa (${esc(escalaQual(grupo).map(x=>x.abr||x.nom).join(", "))})</label>
       <label style="display:flex;gap:5px;align-items:center;font-size:13px"><input type="radio" name="resCEqual" ${qual?"":"checked"} onchange="setResCEqual(false)"> Numèrica (0-10)</label>

@@ -134,7 +134,7 @@ function _renderActividadesLlista(grupo){
             <div style="font-size:12.5px;color:var(--mut);margin-top:4px">Criterios: ${a.criterios.length?a.criterios.map(l=>`${critLinkHTML(grupo.catalogoKey,l.critId)} (${l.peso})`).join(" · "):"cap encara"}</div>
           </div>
           <div class="flex">
-            ${a.rubrica?`<button class="ghost" onclick="cxAbrirDesdeOtroModo('${a.id}')">Obrir en el Corrector</button>`:`<button class="ghost" onclick="editarActividad('${a.id}')">Editar</button>${a.esExamen?`<button class="ghost" title="Obri aquest examen en el Corrector amb una rúbrica inicial (un ítem per criteri) per a ajustar-la i corregir amb ella" onclick="cxAnadirRubrica('${a.id}')">🖊️ Afegir una rúbrica</button>`:""}`}
+            ${a.rubrica?`<button class="ghost" onclick="cxAbrirDesdeOtroModo('${a.id}')">Obrir en el Corrector</button>`:`<button class="ghost" onclick="editarActividad('${a.id}')">Editar</button>${a.esExamen?`<button class="ghost" title="Obri este examen en el Corrector amb una rúbrica inicial (un ítem per criteri) per a ajustar-la i corregir amb ella" onclick="cxAnadirRubrica('${a.id}')">🖊️ Afegir una rúbrica</button>`:""}`}
             <button class="ghost" onclick="duplicarActividad('${a.id}')">Duplicar</button>
             ${a.recupera?`<button class="ghost" onclick="recAbrirModal('${a.id}')">🔁 Recuperació…</button>`:(a.esExamen?`<button class="ghost" title="Crea un examen de recuperación vinculado a este" onclick="recCrear('${a.id}')">🔁 Crear recuperación</button>`:`<button class="ghost" title="Marcar esta activitat com a recuperació d'una altra o d'altres" onclick="recAbrirModal('${a.id}')">🔁</button>`)}
             <button class="ghost" onclick="delActividad('${a.id}')">Eliminar</button>

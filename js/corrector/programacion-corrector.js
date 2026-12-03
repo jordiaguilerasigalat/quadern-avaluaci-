@@ -101,7 +101,7 @@ function cxActTieneNotas(grupo,act){
 async function cxPonerRubrica(grupo,act){
   if(act.rubrica) return true;
   if(cxActTieneNotas(grupo,act)){
-    const ok=await confirmar(`«${act.nombre}» ja té notes posades en Qualificar.\n\nEn passar a corregir-se amb rúbrica, les seues notes (quantitativa i per criteri) se substituiran per les que isquen de la rúbrica, i hauràs de tornar a corregir-lo en el Corrector. Les marques (no presentat, exempt…) es mantenen.`,{titulo:"Aquest examen ja té notes",ok:"Sí, substituir per la rúbrica"});
+    const ok=await confirmar(`«${act.nombre}» ja té notes posades en Qualificar.\n\nEn passar a corregir-se amb rúbrica, les seues notes (quantitativa i per criteri) se substituiran per les que isquen de la rúbrica, i hauràs de tornar a corregir-lo en el Corrector. Les marques (no presentat, exempt…) es mantenen.`,{titulo:"Este examen ja té notes",ok:"Sí, substituir per la rúbrica"});
     if(!ok) return false;
   }
   const ref=cxProgActDe(grupo,act);

@@ -160,7 +160,7 @@ window.crearGrupo=()=>{
 window.exportarTodo=async()=>{
   volcarEspejoIDB();
   const d=new Date(), pad=n=>String(n).padStart(2,"0");
-  const nombre=`copia-cuaderno-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.json`;
+  const nombre=`copia-quadern-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.json`;
   const _exAll=exTodosSync()||await exLeerTodos(); const blob=new Blob([JSON.stringify(_exAll.length?{...state,_examenesDiseno:_exAll}:state,null,2)],{type:"application/json"});
   const ok=await guardarArchivo(blob,nombre);
   if(!ok) return; // cancelado en el menú Compartir: no cuenta como copia
@@ -284,7 +284,7 @@ function renderGrupo(grupo){
     const tc=document.getElementById("tabContent");
     if(tc) tc.innerHTML=`<div class="card" style="border-color:var(--danger)">
       <h2 style="color:var(--danger)">⚠️ Hi ha hagut un problema en mostrar esta pestanya</h2>
-      <p class="sub">Prova de recarregar la pàgina. Si continua passant, fes una captura d'este missatge (amb el detall tècnic) i comparteix-la perquè es puga arreglar.</p>
+      <p class="sub">Prova de recarregar la pàgina. Si continua passant, fes una captura d'este missatge (amb el detall tècnic) i compartix-la perquè es puga arreglar.</p>
       <details style="margin-top:8px"><summary style="cursor:pointer;font-size:13px;color:var(--mut)">Detall tècnic</summary>
         <pre style="white-space:pre-wrap;font-size:11.5px;color:var(--mut);background:var(--surface);padding:10px;border-radius:8px;margin-top:6px">Pestanya: ${esc(t)}
 ${esc(err.message||String(err))}

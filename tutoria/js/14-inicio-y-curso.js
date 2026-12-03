@@ -103,7 +103,7 @@ async function guardarVersionCurso() {
   const year  = new Date().getFullYear();
   const month = String(new Date().getMonth()+1).padStart(2,'0');
   const day   = String(new Date().getDate()).padStart(2,'0');
-  const filename = `evaluaciones_IES_${year}-${month}-${day}.html`;
+  const filename = `avaluacions_IES_${year}-${month}-${day}.html`;
 
   let html;
   try { html = await _htmlAutocontenido(); }
@@ -213,7 +213,7 @@ window.__IS_SNAPSHOT_EXPORT__ = true;
   triggerDownload(blob, filename);
   const mb = (blob.size / (1024*1024)).toFixed(1);
   if (blob.size > 9 * 1024 * 1024) {
-    showToast(`✅ Generat ${filename} (${mb} MB): pesa prou per a un correu normal; si falla l'enviament, puja'l a Drive/OneDrive i comparteix l'enllaç`);
+    showToast(`✅ Generat ${filename} (${mb} MB): pesa prou per a un correu normal; si falla l'enviament, puja'l a Drive/OneDrive i compartix l'enllaç`);
   } else {
     showToast(`✅ Versión fosilizada lista: ${filename} (${mb} MB) — ya puedes adjuntarla al correo para el claustro`);
   }
@@ -262,7 +262,7 @@ function openGuide() {
           <div style="font-weight:700;color:var(--text);margin-bottom:4px">📋 Por grupo (cabecera de grupo)</div>
           <ul style="margin:0 0 12px 16px">
             <li><strong>🗂️ Actas no Oficiales</strong> — Pestanya que centralitza l'accés a les Actes I/II/Final (editables) de tots els grups; es pot amagar/mostrar amb la icona 🗂️👁️ al costat de "＋ Nivell"</li>
-            <li><strong>Acta I/II/Final</strong> — Actes de sessió d'avaluació, editables i guardables; es poden exportar a PDF, Word o HTML (aquest últim conserva la maquetació exacta)</li>
+            <li><strong>Acta I/II/Final</strong> — Actes de sessió d'avaluació, editables i guardables; es poden exportar a PDF, Word o HTML (este últim conserva la maquetació exacta)</li>
             <li><strong>Acta Oficial</strong> — Genera l'acta de sessió per a la I, II o Avaluació Final, amb estadístiques de matèries suspeses, pendents de cursos anteriors, alumnat NESE/Compensatòria amb llegenda de codis, faltes/convivència i evolució entre avaluacions; permet guardar acords, signatures i decisions sobre pendents, i exportar a PDF, Word o HTML</li>
             <li><strong>🖼️ Fotos del grupo</strong> — Galería de fotos del alumnado</li>
             <li><strong>🪑 Plano del grupo</strong> — Distribució de taules: toca un alumne/a (de la llista o d'una taula) i després una taula; si està lliure s'hi asseu, si està ocupada s'intercanvien. Mida de quadrícula ajustable i imprimible</li>

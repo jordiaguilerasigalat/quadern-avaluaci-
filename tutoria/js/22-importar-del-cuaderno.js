@@ -56,7 +56,7 @@ async function abrirImportarDelCuaderno(nivel, grupo) {
   const estado = await _leerEstadoCuaderno();
   const grupos = ((estado && estado.grupos) || []).filter(g => (g.alumnos || []).length);
   if (!grupos.length) {
-    mostrarAviso('No hi ha alumnat en el Quadern del professorat d\'aquest navegador.\n\nAfig abans la llista del teu grup en el Quadern (des del mateix dispositiu i la mateixa adreça web) i torna-ho a intentar.', 'Importar del Quadern');
+    mostrarAviso('No hi ha alumnat en el Quadern del professorat d\'este navegador.\n\nAfig abans la llista del teu grup en el Quadern (des del mateix dispositiu i la mateixa adreça web) i torna-ho a intentar.', 'Importar del Quadern');
     return;
   }
   const yaEstan = new Set((data[nivel][grupo] || []).map(a => _nombreClave(a.nombre)));

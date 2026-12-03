@@ -139,7 +139,7 @@ window.ncPreparar=async()=>{
   }catch(e){ mostrarAviso("No se ha podido preparar el archivo: "+(e.message||e)); return; }
   if(!_ncModal) return;
   const viejo=(state.cursoEscolarGlobal||cursoAcademicoActual()).replace(/[^0-9A-Za-z-]+/g,"-");
-  const nombre=`curso-${viejo}-cuaderno${pass?"-CIFRADO":""}-${fechaISOLocal()}.json`;
+  const nombre=`curs-${viejo}-quadern${pass?"-XIFRAT":""}-${fechaISOLocal()}.json`;
   _ncArchivo={blob:new Blob([texto],{type:"application/json"}),nombre,opc};
   const lista=[opc.grupos?(opc.alumnado?"els grups amb el seu alumnat (sense notes)":"els grups, buits"):null, opc.programaciones?"les programacions d'aula":null, opc.horario?"l'horari":null, opc.festivos?"els festius":null].filter(Boolean);
   _ncModal.querySelector("#ncCuerpo").innerHTML=`

@@ -63,7 +63,7 @@ function anotacionsBlocHTML(g,a){
         ? `<button type="button" class="ghost small" style="border:1px solid var(--danger);color:var(--danger)" onclick="anotAturarGravacio()">⏹️ Aturar (<span id="anotSeg">0</span> s)</button>`
         : `<button type="button" class="ghost small" style="border:1px solid var(--line)" onclick="anotGravar()" title="Màxim ${ANOT_MAX_AUDIO_S} segons">🎙️ Àudio</button>`}
       <span style="flex:1"></span>
-      <button type="button" class="btn small" onclick="anotDesar()">Desa l'anotació</button>
+      <button type="button" class="btn small" onclick="anotDesar()">Guarda l'anotació</button>
     </div>
     ${vist.length?`<ul style="list-style:none;margin:8px 0 0;padding:0">${vist.map(item).join("")}</ul>`:""}
     ${llista.length>5?`<button type="button" class="ghost small" style="margin-top:4px" onclick="state.ui.anotTotes=${!totes};save();render()">${totes?"Mostra només les últimes":`Mostra-les totes (${llista.length})`}</button>`:""}
@@ -86,7 +86,7 @@ window.anotDesar=()=>{
 window.anotEsborrar=async id=>{
   const g=grupoActual(); if(!g||!Array.isArray(g.anotacions)) return;
   const i=g.anotacions.findIndex(x=>x.id===id); if(i<0) return;
-  if(!(await confirmar("Esborrar aquesta anotació?",{ok:"Esborrar",peligro:true}))) return;
+  if(!(await confirmar("Esborrar esta anotació?",{ok:"Esborrar",peligro:true}))) return;
   g.anotacions.splice(i,1); save(); render();
 };
 window.anotVeureFoto=id=>{
@@ -117,7 +117,7 @@ window.anotFoto=async inp=>{
 };
 /* Àudio: MediaRecorder amb baixa qualitat de veu (unes 3 kB per segon). */
 window.anotGravar=async()=>{
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==="undefined"){ mostrarAviso("Aquest navegador no pot gravar àudio."); return; }
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==="undefined"){ mostrarAviso("Este navegador no pot gravar àudio."); return; }
   const alId=state.ui.fichaAlumnoId; if(!alId) return;
   let stream; try{ stream=await navigator.mediaDevices.getUserMedia({audio:true}); }
   catch(e){ mostrarAviso("No s'ha pogut usar el micròfon. Comprova que el navegador en té permís."); return; }

@@ -207,7 +207,7 @@ function renderCalendario() {
           <div style="font-size:24px">${daysUntil<=3?'🚨':daysUntil<=7?'⚠️':'📌'}</div>
           <div>
             <div style="font-size:13px;font-weight:700;color:var(--text)">Próxima sesión: <span style="color:${urgColor}">${_tEsc(next.nivel)} — ${next.label}</span></div>
-            <div style="font-size:12px;color:var(--text2);margin-top:2px">${new Date(next.date+'T12:00:00').toLocaleDateString('ca-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'})} · ${daysUntil===0?'Hoy':daysUntil===1?'Mañana':`En ${daysUntil} días`}</div>
+            <div style="font-size:12px;color:var(--text2);margin-top:2px">${new Date(next.date+'T12:00:00').toLocaleDateString('ca-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'})} · ${daysUntil===0?'Hui':daysUntil===1?'Demà':`D'ací a ${daysUntil} dies`}</div>
           </div>
         </div>`;
       })()}
@@ -720,10 +720,10 @@ let _informeChartInstances = [];
 
 // Tramos para la distribución de alumnos según su nº de materias suspensas
 const INFORME_BUCKETS = [
-  { label: 'Todo aprobado', test: n => n === 0,           color: '#2dd4a0' },
+  { label: 'Tot aprovat', test: n => n === 0,           color: '#2dd4a0' },
   { label: '1–2 susp.',     test: n => n >= 1 && n <= 2,   color: '#f5c842' },
   { label: '3–4 susp.',     test: n => n >= 3 && n <= 4,   color: '#f79d4f' },
-  { label: '5 o más',       test: n => n >= 5,             color: '#f76e6e' },
+  { label: '5 o més',       test: n => n >= 5,             color: '#f76e6e' },
 ];
 
 function setInformeFuente(f) {
@@ -926,7 +926,7 @@ function renderInformeAcademico() {
         ${filtroActivo ? `Resumen de ${esc(filtroNivel)} ${esc(filtroGrupo)}` : 'Resumen del centro'}
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px;">
-        ${kpi('Alumnos', totalAlumnos, 'var(--accent)')}
+        ${kpi('Alumnes', totalAlumnos, 'var(--accent)')}
         ${kpi(filtroActivo ? '% Aprobados (grupo)' : '% Aprobados (centro)', pctAprobCentro + '%', pctAprobCentro >= 80 ? 'var(--green)' : pctAprobCentro >= 60 ? 'var(--yellow)' : 'var(--red)')}
         ${kpi('Suspensos totales', totalSuspCentro, 'var(--red)')}
         ${kpi('Materias evaluadas', nMateriasCentro, 'var(--text)')}

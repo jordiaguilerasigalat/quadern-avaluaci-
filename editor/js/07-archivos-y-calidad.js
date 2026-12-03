@@ -16,7 +16,7 @@ async function openFile(file) {
     const j = JSON.parse(await file.text());
     const ex = sanitizeExam(j.exam || j); ex.id = uid();
     loadExam(ex); toast('Examen obert: ' + ex.name);
-  } catch (e) { toast('Aquest arxiu no és un examen vàlid'); }
+  } catch (e) { toast('Este arxiu no és un examen vàlid'); }
 }
 function exportPdf() { runQualityGate('PDF', exportPdfDirect); }
 async function exportPdfDirect() {
@@ -43,7 +43,7 @@ function auditExam() {
     const name = TYPES[n.type]?.name || n.type;
     if (n.type === 'title' && !String(n.title || '').trim()) add('warning', 'Títol buit', 'El bloc de títol no conté cap títol.', n.id);
     if (n.type === 'question' && !String(n.title || '').trim() && !plainOf(n.text || '').trim()) add('warning', 'Pregunta sense enunciat', 'Afig un enunciat o un títol a la pregunta.', n.id);
-    if (n.type === 'subquestion' && !plainOf(n.text || '').trim()) add('warning', 'Subpregunta buida', 'Comprova si falta el text d\'aquesta subpregunta.', n.id);
+    if (n.type === 'subquestion' && !plainOf(n.text || '').trim()) add('warning', 'Subpregunta buida', 'Comprova si falta el text d\'esta subpregunta.', n.id);
     if (n.type === 'text' && !plainOf(n.text || '').trim()) add('warning', 'Bloc de text buit', 'El bloc no conté text.', n.id);
     if (n.type === 'section' && !String(n.title || '').trim() && !plainOf(n.text || '').trim() && !(n.children || []).length) add('warning', 'Apartat buit', 'No hi ha títol, text ni blocs dins de l\'apartat.', n.id);
     if (n.type === 'image' && !n.src) add('warning', 'Imatge sense arxiu', 'El bloc d\'imatge no té cap imatge carregada.', n.id);
@@ -97,7 +97,7 @@ async function runQualityGate(target, onContinue = null) {
 }
 
 async function openVersionsDialog() {
-  const wrap = h('div', {}, h('p', { style: { marginTop: 0 } }, 'Les versions es guarden localment en aquest navegador. Es creen còpies de recuperació durant el desat automàtic, com a molt cada dos minuts, i pots crear una versió manual en qualsevol moment.'));
+  const wrap = h('div', {}, h('p', { style: { marginTop: 0 } }, 'Les versions es guarden localment en este navegador. Es creen còpies de recuperació durant el guardat automàtic, com a molt cada dos minuts, i pots crear una versió manual en qualsevol moment.'));
   const list = h('div', { class: 'list' }); wrap.append(list);
   const refresh = async () => {
     list.textContent = '';
@@ -144,11 +144,11 @@ async function importReusableBank(file) {
   } catch (err) { toast('No s\'ha pogut importar el banc: ' + (err?.message || 'arxiu no vàlid')); }
 }
 async function openReusableLibrary() {
-  const wrap = h('div', {}, h('p', { style: { marginTop: 0 } }, 'Guarda una pregunta, apartat, taula, imatge o bloc complet amb els seus subblocs i format. El banc és local d\'aquest navegador; per a compartir-lo amb companys, usa Guardar arxiu o exporta l\'examen on l\'inserisques.'));
+  const wrap = h('div', {}, h('p', { style: { marginTop: 0 } }, 'Guarda una pregunta, apartat, taula, imatge o bloc complet amb els seus subblocs i format. El banc és local d\'este navegador; per a compartir-lo amb companys, usa Guardar arxiu o exporta l\'examen on l\'inserisques.'));
   const actionsTop = h('div', { class: 'bank-actions' });
   actionsTop.append(h('button', { class: 'btn primary', disabled: !S.sel, onclick: async () => {
     const found = S.sel && findNode(S.exam.body, S.sel); if (!found) return toast('Selecciona primer un bloc en l\'estructura.');
-    const suggested = nodeSnippetName(found.node), name = prompt('Nom per a guardar aquest bloc:', suggested);
+    const suggested = nodeSnippetName(found.node), name = prompt('Nom per a guardar este bloc:', suggested);
     if (!name || !name.trim()) return;
     const snippet = { id: uid(), name: name.trim(), type: found.node.type, created: Date.now(), node: clone(found.node) };
     const ok = await eeDbPut('snippets', snippet);

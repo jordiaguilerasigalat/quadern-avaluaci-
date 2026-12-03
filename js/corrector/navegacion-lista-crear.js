@@ -77,7 +77,7 @@ function cxVinculoProgHTML(grupo,act){
 window.cxVincularAProgramacion=async actId=>{
   const grupo=grupoActual(), act=grupo&&grupo.actividades.find(a=>a.id===actId); if(!act) return;
   const prog=progDeGrupo(grupo);
-  if(!prog){ mostrarAviso("Aquest grup no té cap Programació d'aula vinculada.\n\nVincula-la en Ajustos del grup (targeta «Programació d'aula vinculada») i torna a prémer ací."); return; }
+  if(!prog){ mostrarAviso("Este grup no té cap Programació d'aula vinculada.\n\nVincula-la en Ajustos del grup (targeta «Programació d'aula vinculada») i torna a prémer ací."); return; }
   // Solo exámenes con nombre y que no estén ya asociados a otro examen del grupo.
   const ocupadas=new Set(grupo.actividades.filter(a=>a.id!==act.id && !a.recupera && a.progActId).map(a=>a.progActId));
   const libres=(prog.actividades||[]).filter(pa=>pa.esExamen && (pa.nombre||"").trim() && !ocupadas.has(pa.id));

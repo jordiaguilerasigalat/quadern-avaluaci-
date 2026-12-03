@@ -23,7 +23,7 @@ function clavesUsoCatalogo(key){
 function catalogoATexto(catalogoKey){
   const cat=getCatalogo(catalogoKey); if(!cat) return "";
   const saberesPorCE=progSaberesDelCatalogo(catalogoKey)||{};
-  let out=`MATERIA: ${cat.materia}\nCURSO: ${cat.curso}\n\nBLOQUES\n`;
+  let out=`MATÈRIA: ${cat.materia}\nCURS: ${cat.curso}\n\nBLOCS\n`;
   out+=(cat.bloques||[]).map(b=>`${b.label} = ${b.peso}`).join("\n");
   out+="\n\n";
   out+=cat.ces.map(ce=>{
@@ -31,7 +31,7 @@ function catalogoATexto(catalogoKey){
     let block=`CE${num}: ${ce.titulo} | ${(ce.cc||[]).join(", ")}\n`;
     block+=ce.criterios.map(c=>`${c.id}: ${c.texto}`).join("\n");
     const sab=saberesPorCE[ce.id];
-    if(sab && sab.length) block+="\nSABERES:\n"+sab.map(s=>`- ${s}`).join("\n");
+    if(sab && sab.length) block+="\nSABERS:\n"+sab.map(s=>`- ${s}`).join("\n");
     return block;
   }).join("\n\n");
   return out;
@@ -49,7 +49,7 @@ function listaPlantillasDatos(){
 window.editarCatalogo=(key)=>{
   const cat=getCatalogo(key); if(!cat) return;
   if(!catalogoEsEditableComoTexto(cat)){
-    mostrarAviso("Aquesta matèria combina diverses assignatures amb identificadors compostos (p. ex. «GH CE1») i no es pot editar amb aquest formulari de text senzill.");
+    mostrarAviso("Esta matèria combina diverses assignatures amb identificadors compostos (p. ex. «GH CE1») i no es pot editar amb este formulari de text senzill.");
     return;
   }
   state.ui.catImportTexto=catalogoATexto(key);

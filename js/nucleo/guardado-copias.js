@@ -302,7 +302,7 @@ window.descargarCopiaAuto=async id=>{
   try{
     const c=await idbGet("copias",id); if(!c) return;
     const d=new Date(c.fecha), pad=n=>String(n).padStart(2,"0");
-    descargarBlob(new Blob([c.json],{type:"application/json"}),`copia-cuaderno-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.json`);
+    descargarBlob(new Blob([c.json],{type:"application/json"}),`copia-quadern-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.json`);
   }catch(e){ mostrarAviso("No se ha podido leer la copia: "+(e.message||e)); }
 };
 window.restaurarCopiaAuto=async id=>{

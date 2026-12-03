@@ -7,7 +7,7 @@
      - la llista d'activitats mostra el tema i el seu material;
      - la pestanya «Programació» del grup ensenya, tema a tema, les sessions
        fetes (Diari) i previstes, el material, les activitats i les notes;
-     - Inici → «Avui» pot dir quin tema toca.
+     - Inici → «Hui» pot dir quin tema toca.
    ============================================================================ */
 /* Tots els temes de la programació del grup, també els marcats com «Altres» (s.altres:
    temes que no es faran este curs). temesDeGrup() només torna els que es fan. */
@@ -158,7 +158,7 @@ function perCorregirGrup(g){
     return {a,n,falten:g.alumnos.length-n};
   }).filter(x=>x.n>0 && x.falten>0);
 }
-/* Línia «Avui» d'una classe: tema actual, sessió, material i el que queda per corregir. */
+/* Línia «Hui» d'una classe: tema actual, sessió, material i el que queda per corregir. */
 function avuiClasseHTML(g){
   const s=typeof temaActualGrup==="function"? temaActualGrup(g) : null;
   const p=progDeGrupo(g);

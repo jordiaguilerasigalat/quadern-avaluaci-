@@ -174,8 +174,8 @@ function blockPane() {
     if (sf.includes('align')) r.append(fld('Alineació', alignSeg(() => st.align, v => { st.align = v; change({ now: true }); }, true)));
     styleKids.push(r);
   }
-  if (CONTAINERS.has(n.type)) styleKids.push(h('small', { class: 'hint' }, 'L\'estil triat ací s\'aplica també a tot el que conté aquest bloc.'));
-  out.push(group('Estil d\'aquesta part', ...styleKids,
+  if (CONTAINERS.has(n.type)) styleKids.push(h('small', { class: 'hint' }, 'L\'estil triat ací s\'aplica també a tot el que conté este bloc.'));
+  out.push(group('Estil d\'esta part', ...styleKids,
     h('div', { class: 'r2' }, fld('Espai abans (mm)', inNum(() => n.spaceBefore, v => { n.spaceBefore = v; change({ key: 'sb' + n.id }); }, { min: 0, max: 100, ph: 'Auto' })), h('span')),
     chk('Començar en una pàgina nova', () => n.breakBefore, v => { n.breakBefore = v; change({ now: true }); }),
     chk('No partir entre dues pàgines', () => n.keepTogether, v => { n.keepTogether = v; change({ now: true }); })));
@@ -194,7 +194,7 @@ function imagePane(n) {
       change({ tree: true, insp: true, now: true });
     } catch (e) { toast(e.message); }
   });
-  kids.push(fld(n.src ? 'Canviar la imatge' : 'Triar una imatge', fi, 'També serveix una captura o un esquema guardat com a imatge.'));
+  kids.push(fld(n.src ? 'Canviar la imatge' : 'Triar una imatge', fi, 'També servix una captura o un esquema guardat com a imatge.'));
   if (n.src) kids.push(h('img', { class: 'thumb', src: n.src, alt: 'Vista previa' }));
   kids.push(fld('Amplària (% de la pàgina)', (() => { const r = h('input', { type: 'range', min: 10, max: 100, step: 1, value: num(n.widthPct, 80) }); const o = h('span', { class: 'status' }, num(n.widthPct, 80) + '%'); r.addEventListener('input', () => { n.widthPct = +r.value; o.textContent = r.value + '%'; change({ key: 'iw' + n.id }); }); return h('div', {}, r, o); })()));
   kids.push(fld('Posició', seg([['left', ALIGN_SVG.left, 'Esquerra'], ['center', ALIGN_SVG.center, 'Centro'], ['right', ALIGN_SVG.right, 'Dreta']], () => n.imgAlign || 'center', v => { n.imgAlign = v; change({ now: true }); })));
@@ -374,6 +374,6 @@ function barsPane() {
     return group(title, ...kids);
   };
   return [one('hdr', 'Capçalera'), one('ftr', 'Peu de pàgina'),
-    h('div', { class: 'note' }, 'La capçalera i el peu es repeteixen en tots els fulls. Pots escriure diverses línies en cada zona.')];
+    h('div', { class: 'note' }, 'La capçalera i el peu es repetixen en tots els fulls. Pots escriure diverses línies en cada zona.')];
 }
 

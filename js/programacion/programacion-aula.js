@@ -167,7 +167,7 @@ window.progExportar=(id)=>{
   const paquete={tipo:"geohist-programacion-aula",version:1,exportadoEl:new Date().toISOString(),programacion:p};
   const blob=new Blob([JSON.stringify(paquete,null,2)],{type:"application/json"});
   const u=URL.createObjectURL(blob); const a=document.createElement("a");
-  const nombreArchivo="programacion-"+p.nombre.replace(/[^a-z0-9]+/gi,"-").toLowerCase()+".json";
+  const nombreArchivo="programacio-"+p.nombre.replace(/[^a-z0-9]+/gi,"-").toLowerCase()+".json";
   a.href=u; a.download=nombreArchivo; a.click(); URL.revokeObjectURL(u);
   mostrarToast("✓ Programación exportada");
 };

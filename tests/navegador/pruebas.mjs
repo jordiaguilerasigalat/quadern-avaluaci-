@@ -439,7 +439,7 @@ export const PRUEBAS = [
     const antes = await p.evaluate(() => state.grupos[0].alumnos.length);
     const [descarga] = await Promise.all([p.waitForEvent('download'), p.click('#ncConfirmar')]);
     const archivo = JSON.parse(fs.readFileSync(await descarga.path(), 'utf8'));
-    t.ok(/^curso-2026-2027-cuaderno-\d{4}-\d\d-\d\d\.json$/.test(descarga.suggestedFilename()) && archivo.grupos[0].alumnos.length === 3 && archivo.grupos[0].notasCuant[ids[0]].e1 === 7 && archivo._examenesDiseno.length === 2,
+    t.ok(/^curs-2026-2027-quadern-\d{4}-\d\d-\d\d\.json$/.test(descarga.suggestedFilename()) && archivo.grupos[0].alumnos.length === 3 && archivo.grupos[0].notasCuant[ids[0]].e1 === 7 && archivo._examenesDiseno.length === 2,
       'el archivo descargado contiene el curso completo (alumnado, notas y diseños de examen)', descarga.suggestedFilename());
     await esperar(1200);
     const r = await p.evaluate(async () => { const g = state.grupos[0]; return { antes: 0, curso: state.cursoEscolarGlobal, grupo: g.nombre, alumnos: g.alumnos.length, acts: g.actividades.length, notas: Object.keys(g.notasCuant).length, diario: Object.keys(g.diario).length, asist: Object.keys(g.asistencia).length,
@@ -621,7 +621,7 @@ export const PRUEBAS = [
         enllacos: m.querySelectorAll('a[href^="docs/material/"]').length, adaptat: !!m.querySelector('a[href*="FiQ_3ESO/tema-02/"][href*="adaptat"]'),
         altres: /Química 2n Batxillerat/.test(m.innerText), mateixMarc: document.getElementById('exFrame') === window.__marc, teoria: !!m.querySelector('a[href*="dossier-repas"]') }; });
     t.ok(marc && /FiQ 3r ESO · \d+ exàmens/.test(r.curs || ''), 'el curs del grup ix primer i obert', JSON.stringify(r));
-    t.ok(/Estats de la matèria.*tema d'aquest examen/.test(r.tema || ''), "el tema de l'activitat ix obert", JSON.stringify(r));
+    t.ok(/Estats de la matèria.*tema d'este examen/.test(r.tema || ''), "el tema de l'activitat ix obert", JSON.stringify(r));
     t.ok(r.enllacos > 80 && r.adaptat && r.altres && !r.teoria, 'llista exàmens (també adaptats) de tots els cursos i res més', JSON.stringify(r));
     t.ok(r.mateixMarc, "obrir el banc no recarrega l'editor del disseny");
     const href = await p.evaluate(() => [...document.querySelectorAll('.modal-overlay a[href^="docs/material/"]')].pop().getAttribute('href'));
@@ -1716,7 +1716,7 @@ export const PRUEBAS = [
     await new Promise(r => setTimeout(r, 1200));
     await p.click('.anotBloc button:has-text("Aturar")');
     await p.waitForSelector('.anotBloc audio');
-    await p.click('.anotBloc button:has-text("Desa l\'anotació")');
+    await p.click('.anotBloc button:has-text("Guarda l\'anotació")');
     await p.waitForSelector('.anotItem');
     const r = await p.evaluate(async ids => {
       const g = state.grupos[0], a = g.anotacions[0], out = {};
@@ -2413,5 +2413,23 @@ export const PRUEBAS = [
     t.ok(/1º ESO A/.test(r.cor) && /exàmens?|examen/.test(r.cor), 'Corrector sense grup: llista els grups per a entrar-hi', r.cor.slice(0, 200));
     t.ok(r.data === '06/10/23', 'dates curtes de la Taula amb barra', r.data);
     t.ok(!p.errores.length, 'sin errores de JavaScript', p.errores.slice(0, 3).join('; '));
+  } },
+  { nombre: 'auditoria-valencia', descripcion: 'Auditoria 12-15: plantilla de matèria en valencià (accepta les paraules clau antigues), noms d\'arxiu en valencià', async fn(t) {
+    const p = await nuevaPagina(t.contexto);
+    await cuadernoConGrupo(p, t.url);
+    const r = await p.evaluate(() => {
+      const out = {};
+      const nou = parseCatalogoTexto('MATÈRIA: Prova\nCURS: 1r\n\nBLOCS\nExàmens = 100\n\nCE1: Una | CCL\n1.1: Criteri u.\nSABERS:\n- Un saber\n');
+      out.nou = validarCatalogo(nou).ok && nou.materia === 'Prova' && nou.curso === '1r' && nou.ces[0].saberes.length === 1;
+      out.vell = validarCatalogo(parseCatalogoTexto('MATERIA: Prova\nCURSO: 1r\n\nBLOQUES\nExàmens = 100\n\nCE1: Una | CCL\n1.1: Criteri u.\n')).ok;
+      out.exemple = validarCatalogo(parseCatalogoTexto(ejemploCatalogoTexto())).ok && !/Matemáticas|CURSO:/.test(ejemploCatalogoTexto() + plantillaCatalogoTexto());
+      out.export = catalogoATexto('FiQ_3ESO').startsWith('MATÈRIA:');
+      out.prefix = _ccNombreHoy().startsWith('copia-quadern-auto-');
+      out.esPropia = _ccEsPropia('copia-cuaderno-auto-2026-01-01-' + ccDispositivo() + '.json');
+      return out;
+    });
+    t.ok(r.nou && r.vell, 'la plantilla s\'importa amb les paraules clau en valencià i també amb les antigues', JSON.stringify(r));
+    t.ok(r.exemple && r.export, 'l\'exemple i l\'exportació de matèria estan en valencià', JSON.stringify(r));
+    t.ok(r.prefix && r.esPropia, 'les còpies automàtiques es diuen «copia-quadern-…» i les antigues es continuen podant', JSON.stringify(r));
   } },
 ];
