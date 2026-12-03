@@ -150,7 +150,7 @@ function renderResumen(grupo){
       <div style="font-size:12.5px;color:var(--mut);margin-bottom:2px">Aprobados y suspensos (nota cuantitativa)</div>
       ${barraAprobadosHTML(r)}
       <div class="flex" style="margin-top:12px;align-items:center;flex-wrap:wrap;gap:10px">
-        ${sdaResumenTextoNuevo(sdaResumen)}
+        ${sdaResumen?sdaResumenTextoNuevo(sdaResumen):""}
       </div>
       <div style="margin-top:14px">
         <div style="font-size:12.5px;color:var(--mut);margin-bottom:4px">Propuestas de mejora (${TRIMESTRES[t]})</div>
@@ -175,6 +175,7 @@ function renderResumen(grupo){
       <div>
         <h2>Resumen del grupo</h2>
         <p class="sub" style="margin:0">Resultados por evaluación, seguimiento de Situaciones de Aprendizaje, propuestas de mejora, y Asistencia y Convivencia de todo el alumnado. Todo esto se incorpora a los informes de grupo imprimibles (pestaña Resultados): el de cada evaluación incluye solo lo de esa evaluación; el de <strong>evaluación final</strong> es el más completo (las tres evaluaciones + curso completo) y es el indicado para entregar a las familias.</p>
+        ${!sdaResumenCurso?`<p class="sub" style="margin:8px 0 0">📘 Este grup no té una Programació d'Aula vinculada, per això no ix el seguiment de les situacions d'aprenentatge. <button class="ghost small" style="border:1px solid var(--line)" onclick="irATab('ajustes')">Vincular-ne una en Ajustos</button></p>`:""}
       </div>
     </div>
   </div>
@@ -205,7 +206,7 @@ function renderResumen(grupo){
     <div style="font-size:12.5px;color:var(--mut);margin-bottom:2px">Aprovats i suspesos (nota final, mitjana ponderada de les tres avaluacions)</div>
     ${barraAprobadosHTML(rf)}
     <div style="margin-top:12px">
-      ${sdaResumenTextoNuevo(sdaResumenCurso)}
+      ${sdaResumenCurso?sdaResumenTextoNuevo(sdaResumenCurso):""}
     </div>
     <div style="margin-top:14px">
       <div style="font-size:12.5px;color:var(--mut);margin-bottom:4px">Propuestas de mejora (evaluación final / memoria de curso)</div>
@@ -228,7 +229,7 @@ function resumenInformeTrimHTML(grupo,trim){
   return `
     <h2>Resumen de resultados · ${TRIMESTRES[trim]}</h2>
     ${barraAprobadosHTML(r,{print:true})}
-    <div style="margin:8px 0 0">${sdaResumenTextoNuevo(sdaResumen,{print:true})}</div>
+    <div style="margin:8px 0 0">${sdaResumen?sdaResumenTextoNuevo(sdaResumen,{print:true}):""}</div>
 
     <h2>Propuestas de mejora · ${TRIMESTRES[trim]}</h2>
     <p style="font-size:13px;margin:0">${propTrim?parr(propTrim):'<em style="color:#888">No hi ha propostes registrades per a esta avaluació.</em>'}</p>
@@ -242,7 +243,7 @@ function resumenInformeFinalHTML(grupo){
     return `
       <h3 style="font-size:13.5px;margin:14px 0 2px">${TRIMESTRES[t]}</h3>
       ${barraAprobadosHTML(r,{print:true})}
-      <div style="margin:6px 0 0">${sdaResumenTextoNuevo(sdaResumen,{print:true})}</div>`;
+      <div style="margin:6px 0 0">${sdaResumen?sdaResumenTextoNuevo(sdaResumen,{print:true}):""}</div>`;
   }).join("");
   const rf=resumenAprobados(grupo,"final");
   const sdaResumenCurso=sdaResumenGrupo(grupo,"curso");
@@ -257,7 +258,7 @@ function resumenInformeFinalHTML(grupo){
     ${porEval}
     <h2>Resumen de resultados · evaluación final</h2>
     ${barraAprobadosHTML(rf,{print:true})}
-    <div style="margin:8px 0 0">${sdaResumenTextoNuevo(sdaResumenCurso,{print:true})}
+    <div style="margin:8px 0 0">${sdaResumenCurso?sdaResumenTextoNuevo(sdaResumenCurso,{print:true}):""}
       <span style="font-size:12px;color:#777">(curs complet)</span></div>
 
     <h2>Propuestas de mejora</h2>

@@ -25,7 +25,7 @@ function tnActivitats(grupo){
   return acts;
 }
 function tnDataCurta(f){
-  const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(f||""); return m? `${m[3]}-${m[2]}-${m[1].slice(2)}` : "";
+  const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(f||""); return m? `${m[3]}/${m[2]}/${m[1].slice(2)}` : "";
 }
 /* Nota que es veu en la casella. Una recuperació no compta sola: es mostra la
    seua nota pròpia (la de l'examen de recuperació). */

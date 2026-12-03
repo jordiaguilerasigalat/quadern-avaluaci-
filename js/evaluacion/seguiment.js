@@ -70,7 +70,7 @@ function segSelectorBlocHTML(grupo,k){
   const total=Math.round(grupo.bloques.reduce((n,b)=>n+pesoBloqueNota(b),0)*100)/100;
   const altres=b=>[["examens","Exàmens"],...SEG_TIPUS.map(t=>[t.k,t.nom])].filter(([kk])=>kk!==k && segBlocsIds(grupo,kk).includes(b.id)).map(x=>x[1]);
   return `<div style="margin:2px 0 6px;padding:6px 8px;border-radius:8px;background:var(--soft,rgba(127,127,127,.08));font-size:12.5px">
-      <div style="font-weight:600;margin-bottom:4px">⚖️ Pes en la nota${total!==100?` <span class="sub" style="font-weight:400">(els blocs sumen ${String(total).replace(".",",")} %)</span>`:""}</div>
+      <div style="font-weight:600;margin-bottom:4px">⚖️ Compta en el bloc${total!==100?` <span class="sub" style="font-weight:400">(els blocs sumen ${String(total).replace(".",",")} %)</span>`:""}</div>
       ${!tria.length?`<div style="margin:2px 0"><strong>No compta en cap bloc.</strong> <span class="sub" style="margin:0;font-size:11.5px">Les seues activitats no fan nota numèrica. Marca un bloc davall perquè tornen a comptar.</span></div>`:""}
       ${tria.map(b=>{ const comp=altres(b); return `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 0">
         <span>${esc(b.label)}</span>

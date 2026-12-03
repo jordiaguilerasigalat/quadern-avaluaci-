@@ -106,7 +106,7 @@ function renderAjustes(grupo){
                 ${grupo.bloques.length>1?`<button class="ghost small" style="padding:0 4px;border:0" title="Eliminar el bloc" aria-label="Eliminar el bloc ${esc(b.label)}" onclick="blocEliminar(${i})">🗑️</button>`:""}</span>
               <input class="in" type="number" min="0" max="100" step="any" value="${b.peso}" aria-label="Pes del bloc ${esc(b.label)} (%)" oninput="setBloqueW(${i},this.value)" ${b.inactiu?'style="opacity:.55"':""}>
               <label style="display:flex;align-items:center;gap:5px;font-size:12.5px;cursor:pointer" title="Desactivat, el bloc no compta en la nota però es guarden el pes i les activitats"><input type="checkbox" ${b.inactiu?"":"checked"} onchange="blocActivar(${i},this.checked)"> ${b.inactiu?"<strong>Desactivat:</strong> no compta":"Compta en la nota"}</label>
-              <span class="sub" style="font-size:11.5px">${nAct} activitat${nAct===1?"":"s"}${!b.inactiu&&!(Number(b.peso)>0)?" · amb 0 % no compta":""}</span>
+              <span class="sub" style="font-size:11.5px">${nAct} activitat${nAct===1?"":"s"}${!b.inactiu&&!(Number(b.peso)>0)?" · amb 0 % no compta":""}${(()=>{ const ap=apartatsDelBloc(grupo,b.id); return ap.length?`<br>En Activitats: ${esc(ap.join(", "))}`:""; })()}</span>
             </div>`; }).join("")}
         </div>
         <button class="ghost" style="border:1px dashed var(--line);margin-top:10px" onclick="blocAfegir()">+ Afegir un bloc (p. ex. Deures)</button>
@@ -146,16 +146,6 @@ function renderAjustes(grupo){
     <summary style="cursor:pointer"><h2 style="display:inline">⚙️ Opcions avançades del perfil competencial</h2>
       <div class="sub" style="margin:2px 0 0">Normalment no cal tocar-les. Afecten només els percentatges del perfil (competències clau i CE en %), no la nota.</div></summary>
   <div style="margin-top:14px">
-    <h3 style="font-size:15px;margin:0 0 4px">Etiquetes del perfil en percentatge</h3>
-    <p class="sub">Percentatge mínim de cada nivell. Per davall d’«En procés» → Necessita millorar. S'usen només en les gràfiques i els perfils en % (p. ex. «72 % Adequat»). La qualificació NA/S/B/N/E es configura en «Escala qualitativa de les competències», dalt.</p>
-    <div class="flex">
-      ${[["excelente","Excel·lent ≥"],["adecuado","Adequat ≥"],["enProceso","En procés ≥"]].map(([k,l])=>`
-        <label style="font-size:13.5px;color:var(--mut);display:flex;flex-direction:column;gap:4px">${l}
-          <input class="in" style="width:100px" type="number" value="${grupo.umbrales[k]}" oninput="setUmbral('${k}',this.value)"></label>`).join("")}
-    </div>
-  </div>
-
-  <div style="margin-top:18px">
     <h3 style="font-size:15px;margin:0 0 4px">Pes de cada competència específica dins de la seua competència clau</h3>
     <p class="sub">Pesos relativos: se normalizan solos. En blanco = reparto equitativo.</p>
     ${Object.keys(COMP_CLAVE).filter(cc=>idx.cat.ces.some(ce=>ce.cc.includes(cc))).map(cc=>`
@@ -290,12 +280,18 @@ function sumaBloquesHTML(grupo){
 }
 /* Escala qualitativa de les competències (NA, S, B, N, E…): nom, abreviatura,
    des de quina nota comença cada nivell i nota amb què vols que aparega. */
+/* Apartats d'Activitats (Exàmens, Deures…) que compten en un bloc: així es veu en Ajustos
+   on va cada targeta d'Activitats encara que el bloc tinga un altre nom. */
+function apartatsDelBloc(grupo,bId){
+  if(typeof segBlocsIds!=="function"||typeof SEG_TIPUS==="undefined") return [];
+  try{ return [["examens","Exàmens"],...SEG_TIPUS.map(t=>[t.k,t.nom])].filter(([k])=>segBlocsIds(grupo,k).includes(bId)).map(x=>x[1]); }catch(e){ return []; }
+}
 function escalaQualAjustosHTML(grupo){
   const e=escalaQual(grupo), fx=n=>String(n).replace(".",",");
   return `
   <div class="card" id="escalaQualCard">
     <h2>Escala qualitativa de les competències</h2>
-    <p class="sub">S'usa en la qualificació per competències («Les dues») i en Resultats → «Per competències». Cada nivell comença en la nota «Des de» i arriba fins al següent. «Nota que apareix» és opcional: si la poses, eixe nivell es mostra amb eixa nota (p. ex. S · 5); en blanc, es mostra la calculada.</p>
+    <p class="sub">És l'única escala de nivells de l'app: s'usa en la qualificació per competències («Les dues»), en Resultats → «Per competències» i en els perfils en percentatge dels informes (p. ex. 72 % → Notable). Cada nivell comença en la nota «Des de» i arriba fins al següent. «Nota que apareix» és opcional: si la poses, eixe nivell es mostra amb eixa nota (p. ex. S · 5); en blanc, es mostra la calculada.</p>
     <div style="overflow-x:auto"><table class="escalaQualTaula">
       <thead><tr><th>Abreviatura</th><th>Nom</th><th>Des de</th><th>Rang</th><th>Nota que apareix</th><th></th></tr></thead>
       <tbody>${e.map((x,i)=>`<tr>
@@ -311,6 +307,7 @@ function escalaQualAjustosHTML(grupo){
       <button class="ghost" style="border:1px dashed var(--line)" onclick="escalaQualAfegir()">+ Afegir un nivell</button>
       <button class="ghost" style="border:1px solid var(--line)" onclick="escalaQualRestaurar()">↺ Tornar a l'escala per defecte</button>
     </div>
+  <p class="sub" style="margin:10px 0 0">📏 <strong>Com encaixen els nivells.</strong> En les rúbriques, el quadern NESE i les activitats es puntua cada criteri amb <strong>AE</strong> (excel·lent, 10) · <strong>AN</strong> (notable, 7,5) · <strong>AS</strong> (suficient, 5) · <strong>NA</strong> (no assoleix o no fet). D'eixes notes ix la nota 0-10 de cada criteri i competència, i eixa nota es passa a esta escala.</p>
   </div>`;
 }
 function _escalaQualEditable(g){ if(!Array.isArray(g.escalaQual)||!g.escalaQual.length) g.escalaQual=ESCALA_QUAL_DEF.map(x=>({...x})); return g.escalaQual; }

@@ -39,6 +39,12 @@ function renderTopBar(){
   const ambFinal = state.ui.appMode==="competencial" && ["taula","resultados","recuperacions","comparar"].includes(state.ui.tab);
   trimSel.innerHTML=TRIMESTRES.map((t,i)=>`<option value="${i}">${t}</option>`).join("")+(ambFinal?`<option value="final">Final</option>`:"");
   trimSel.value= ambFinal && state.ui.resInfFinal===true ? "final" : state.ui.trim;
+  /* Auditoria 2026-12 (punt 8): un sol selector d'avaluació. S'amaga on no fa res
+     (Biblioteca, programacions, reunions, memòria, plans de reforç i repetició) i
+     en Resultats → Notes i informes, que ja en té un al costat de la taula. */
+  const senseTrim=["biblioteca","programacion","reuniones","memoria","refuerzo","repeticion"].includes(state.ui.appMode)
+    || (state.ui.appMode==="competencial" && state.ui.tab==="resultados");
+  if(senseTrim) trimSel.style.display="none";
   trimSel.addEventListener("change",e=>{
     if(e.target.value==="final"){ state.ui.resInfFinal=true; state.ui.tnCel=null; save(); render(); return; }
     state.ui.trim=Number(e.target.value); state.ui.resInfFinal=false; save(); render(); });

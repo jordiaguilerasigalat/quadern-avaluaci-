@@ -44,12 +44,23 @@ function renderCorMain(){
 function renderCorSinGrupo(){
   const app=document.getElementById("app");
   const hay=state.grupos.length>0;
+  /* Auditoria 2026-12 (punt 9): en compte d'una pantalla buida, els grups amb els
+     seus exàmens, per a entrar-hi directament. */
+  const targetes=state.grupos.map(g=>{
+    const ex=(g.actividades||[]).filter(a=>a.esExamen&&!a.recupera);
+    const amb=ex.filter(a=>a.rubrica).length;
+    return `<button class="home-grup-card" style="text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card,#fff);cursor:pointer;min-width:200px" onclick="irAGrupo('${escJS(g.id)}')">
+      <strong style="font-size:14.5px">${esc(g.nombre)}</strong>
+      <div class="sub" style="margin:2px 0 0">${ex.length} ${ex.length===1?"examen":"exàmens"}${ex.length?` · ${amb} amb rúbrica`:""}</div>
+    </button>`;
+  }).join("");
   app.innerHTML=`<div class="hero">
-    <div class="hero-eyebrow">Corrector de Exámenes</div>
-    <h1 class="hero-title">Elige un grupo</h1>
-    <p class="hero-tag">${hay?"Selecciona un grup dalt per a gestionar-ne els exàmens.":"Encara no tens cap grup creat. Crea'l des de l'Avaluació per competències: el Corrector usa el mateix alumnat, sense donar-lo d'alta dues vegades."}</p>
-    ${!hay?`<button class="btn" onclick="irModo('competencial')">Anar a l'Avaluació per competències</button>`:""}
-  </div>`;
+    <div class="hero-eyebrow">Corrector d'exàmens</div>
+    <h1 class="hero-title">${hay?"De quin grup?":"Encara no tens cap grup"}</h1>
+    <p class="hero-tag">${hay?"Tria el grup per a vore, crear i corregir els seus exàmens.":"Crea'l des d'Inici: el Corrector usa el mateix alumnat, sense donar-lo d'alta dues vegades."}</p>
+    ${!hay?`<button class="btn" onclick="irInicio()">Anar a Inici</button>`:""}
+  </div>
+  ${hay?`<div class="card"><div class="flex" style="gap:10px;flex-wrap:wrap">${targetes}</div></div>`:""}`;
 }
 
 /* ---------- Lista de exámenes ---------- */
