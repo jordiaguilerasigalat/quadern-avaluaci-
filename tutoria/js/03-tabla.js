@@ -1125,10 +1125,11 @@ function updateTable(nivel, grupo) {
       </td>
       <td>
         <div style="display:flex;flex-direction:column;gap:2px;">
-          <select class="cell-input" style="color:${ceipColor}" onchange="(function(s){var td=s.closest('td');var inp=td.querySelector('.ceip-inp');if(s.value==='__otros__'){inp.style.display='';inp.focus();}else{inp.style.display='none';withUndo('${jsAttr(nivel)}','${jsAttr(grupo)}',()=>updateField('${jsAttr(nivel)}','${jsAttr(grupo)}',${i},'colegioProcedencia',s.value));}})(this)">
+          <select class="cell-input" style="color:${ceipColor}" data-prev="${isOtros?'__otros__':_tEsc(ceipVal)}" onchange="(function(s){if(s.value==='__editar__'){s.value=s.dataset.prev||'';ceipEditar();return;}s.dataset.prev=s.value;var td=s.closest('td');var inp=td.querySelector('.ceip-inp');if(s.value==='__otros__'){inp.style.display='';inp.focus();}else{inp.style.display='none';withUndo('${jsAttr(nivel)}','${jsAttr(grupo)}',()=>updateField('${jsAttr(nivel)}','${jsAttr(grupo)}',${i},'colegioProcedencia',s.value));}})(this)">
             <option value="" ${!ceipVal?'selected':''}>—</option>
             ${opts}
-            <option value="__otros__" ${isOtros?'selected':''}>Otros…</option>
+            <option value="__otros__" ${isOtros?'selected':''}>Altres…</option>
+            <option value="__editar__">✏️ Editar la llista…</option>
           </select>
           <input class="cell-input ceip-inp" type="text" placeholder="Centro, Municipio" value="${isOtros?_tEsc(ceipVal):''}" style="display:${isOtros?'block':'none'};font-size:11px;" onchange="withUndo('${jsAttr(nivel)}','${jsAttr(grupo)}',()=>updateField('${jsAttr(nivel)}','${jsAttr(grupo)}',${i},'colegioProcedencia',this.value))" />
         </div>

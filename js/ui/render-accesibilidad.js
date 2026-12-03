@@ -143,6 +143,17 @@ function navPintarFlotant(){
     b.innerHTML="←<span class=\"tb-txt\"> Tornar</span>"; b.onclick=()=>navTornar(); document.body.appendChild(b); }
   b.hidden=false;
 }
+/* En pantalles estretes, els botons flotants s'aparten mentre es baixa la pàgina
+   (tapaven noms) i tornen en pujar o en arribar dalt de tot. */
+(function(){
+  let y0=0;
+  window.addEventListener("scroll",()=>{
+    const y=window.scrollY||0, d=y-y0;
+    if(Math.abs(d)<12) return;
+    document.body.classList.toggle("fab-amagat", d>0 && y>80);
+    y0=y;
+  },{passive:true});
+})();
 window.navTornar=()=>{
   while(_navPila.length){
     const f=_navPila.pop();

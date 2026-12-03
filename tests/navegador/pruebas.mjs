@@ -2370,6 +2370,7 @@ export const PRUEBAS = [
       g.notas = { [ids[0]]: { a1: { [c1]: 7 } }, [ids[1]]: { a1: { [c1]: 6 }, q1: { [c1]: 8 } } };
       out.unaSola = coberturaTrim(g, 0).unaSola.includes(c1);
       state.ui.appMode = 'grupo'; state.ui.tab = 'cobertura'; state.ui.trim = 0; save(); render();
+      document.querySelectorAll('details.cob-ce').forEach(d => { d.open = true; });
       out.cob = document.getElementById('tabContent').innerText;
       window._capturaInforme = []; exportarInformeGrupo('final');
       out.inf = window._capturaInforme.map(x => x.titulo + ' ' + x.bodyHtml).join(' '); window._capturaInforme = null;
@@ -2431,5 +2432,49 @@ export const PRUEBAS = [
     t.ok(r.nou && r.vell, 'la plantilla s\'importa amb les paraules clau en valencià i també amb les antigues', JSON.stringify(r));
     t.ok(r.exemple && r.export, 'l\'exemple i l\'exportació de matèria estan en valencià', JSON.stringify(r));
     t.ok(r.prefix && r.esPropia, 'les còpies automàtiques es diuen «copia-quadern-…» i les antigues es continuen podant', JSON.stringify(r));
+  } },
+  { nombre: 'auditoria-visual', descripcion: 'Auditoria 16-21: Resultats amb una columna d\'accions, avís de còpia dins de «Còpies», Cobertura plegable, Alumnat amb la llista primer, llista de CEIP editable en Tutoria', async fn(t) {
+    const p = await nuevaPagina(t.contexto);
+    await cuadernoConGrupo(p, t.url);
+    const r = await p.evaluate(() => {
+      const out = {}; const g = state.grupos[0];
+      state.lastBackupAt = null; state.cambiosSinCopia = 50;
+      state.ui.appMode = 'competencial'; state.ui.grupoId = g.id; state.ui.tab = 'resultados'; save(); render();
+      const bar = document.getElementById('backupBar');
+      out.copies = bar.querySelectorAll('[onclick="abrirCopias()"]').length === 1 && !bar.querySelector('[onclick="exportarTodo()"]') && !!bar.querySelector('.tb-copia');
+      const fila = document.querySelector('.res-notes tbody tr');
+      out.accions = !!fila && fila.querySelectorAll('[onclick*="resInformeAlumne"],[onclick*="exportarInformeFinalAlumno"],[onclick*="verEvolucionAlumno"]').length === 3
+        && fila.lastElementChild.querySelectorAll('button').length === 3;
+      state.ui.tab = 'cobertura'; save(); render();
+      const ds = [...document.querySelectorAll('details.cob-ce')];
+      out.cobPlegada = ds.length > 0 && ds.every(d => !d.open);
+      ds[0].open = true; ds[0].dispatchEvent(new Event('toggle'));
+      render(); out.cobRecorda = document.querySelector('details.cob-ce').open === true;
+      state.ui.tab = 'alumnos'; save(); render();
+      const taula = document.getElementById('tablaAlumnos'), form = document.getElementById('alApellidos');
+      out.llistaPrimer = !!(taula && form && (taula.compareDocumentPosition(form) & Node.DOCUMENT_POSITION_FOLLOWING));
+      return out;
+    });
+    t.ok(r.copies, 'l\'avís de còpia és el mateix botó «Còpies» (sense xip a banda)', JSON.stringify(r));
+    t.ok(r.accions, 'Resultats: evolució, informe i informe final en una sola columna', JSON.stringify(r));
+    t.ok(r.cobPlegada && r.cobRecorda, 'Cobertura: les CE ixen plegades i recorden les obertes', JSON.stringify(r));
+    t.ok(r.llistaPrimer, 'Alumnat: la llista va abans del formulari per a afegir', JSON.stringify(r));
+    const q = await nuevaPagina(t.contexto);
+    await q.goto(t.url + '/tutoria/'); await esperar(1200);
+    const c = await q.evaluate(() => {
+      const out = {};
+      out.oficials = CEIP_KNOWN.some(x => /Vilallonga/.test(x)) && !CEIP_KNOWN.some(x => /Villalonga|Gandía|Rótova/.test(x));
+      const nv = NIVELES[0], gr = GRUPOS_POR_NIVEL[nv][0];
+      data[nv][gr].push({ nombre: 'Prova, Alumne', colegioProcedencia: 'CEIP Verge de la Font (Villalonga)' });
+      ceipNormalitzarDades(); out.renom = data[nv][gr].at(-1).colegioProcedencia === 'CEIP Verge de la Font (Vilallonga)';
+      ceipEditar(); document.getElementById('ceipEdTxt').value = 'CEIP Nou (Poble)\n\nCEIP Altre (Vila)'; document.getElementById('ceipEdOk').click();
+      out.editada = CEIP_KNOWN.join('|') === 'CEIP Nou (Poble)|CEIP Altre (Vila)' && JSON.parse(localStorage.getItem('evalies_ceips')).length === 2;
+      out.copia = JSON.stringify(buildState(false, false).ceips) === JSON.stringify(CEIP_KNOWN);
+      ceipOmplirSelect(); out.select = [...document.getElementById('mCeip').options].map(o => o.value).includes('CEIP Altre (Vila)');
+      return out;
+    });
+    t.ok(c.oficials && c.renom, 'Tutoria: topònims oficials i l\'alumnat antic passa als noms nous', JSON.stringify(c));
+    t.ok(c.editada && c.copia && c.select, 'Tutoria: la llista de CEIP s\'edita, es guarda i va en les còpies', JSON.stringify(c));
+    t.ok(!q.errores.length && !p.errores.length, 'sense errors de JavaScript', [...q.errores, ...p.errores].slice(0, 3).join('; '));
   } },
 ];

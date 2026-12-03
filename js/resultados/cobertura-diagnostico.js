@@ -212,6 +212,11 @@ function coberturaAvisosInicioHTML(){
     </div>`).join("")}
     </div></div>`;
 }
+window.cobRecordar=(gid,d)=>{
+  const o=state.ui.cobObertes=state.ui.cobObertes||{}; const g=o[gid]=o[gid]||{};
+  if(d.open) g[d.dataset.ce]=true; else delete g[d.dataset.ce];
+  save();
+};
 function renderCobertura(grupo){
   const c=document.getElementById("tabContent");
   const idx=catIndex(grupo.catalogoKey);
@@ -240,27 +245,34 @@ function renderCobertura(grupo){
     <p class="sub">Listado general de las competencias específicas y criterios de evaluación. Comprueba qué actividades evalúan cada criterio a lo largo del curso para garantizar que se abordan íntegramente. Se marcarán con ⚠️ aquellos que solo se hayan evaluado una vez en todo el curso.</p>
   </div>`;
 
+  /* Auditoria 2026-12 (punt 18): cada CE és plegable i en la capçalera du el
+     recompte (✓ ⚠️ ✗). Ixen plegades (abans eren unes sis pantalles) i
+     recorden les que has obert en cada grup. */
+  const oberts=(state.ui.cobObertes||{})[grupo.id]||{};
+  html += `<div class="flex" style="gap:6px;margin:0 0 10px;flex-wrap:wrap">
+     <button class="ghost small" style="border:1px solid var(--line)" onclick="document.querySelectorAll('details.cob-ce').forEach(d=>{d.open=true})">Desplegar-ho tot</button>
+     <button class="ghost small" style="border:1px solid var(--line)" onclick="document.querySelectorAll('details.cob-ce').forEach(d=>d.open=false)">Plegar-ho tot</button></div>`;
   idx.cat.ces.forEach(ce => {
-     const ceActs = new Set();
-     ce.criterios.forEach(cr => {
-        (actsByCrit[cr.id] || []).forEach(a => ceActs.add(a.nombre));
-     });
-     const ceStatus = ceActs.size > 0 ? `<span class="pill" style="background:#dcece0;color:#1e5631">Trabajada</span>` : `<span class="pill" style="background:#f3dcdc;color:#912525">Pendiente</span>`;
+     const n={ok:0,una:0,cap:0};
+     ce.criterios.forEach(cr=>{ const k=(actsByCrit[cr.id]||[]).length; if(!k) n.cap++; else if(k===1) n.una++; else n.ok++; });
+     const obrir = !!oberts[ce.id];
+     const recompte = [n.ok?`<span style="color:var(--accent-texto)">✓ ${n.ok}</span>`:"", n.una?`<span style="color:var(--warning)">⚠️ ${n.una}</span>`:"", n.cap?`<span style="color:var(--danger)">✗ ${n.cap}</span>`:""].filter(Boolean).join(" · ");
+     const ceStatus = (n.ok+n.una)>0 ? `<span class="pill" style="background:#dcece0;color:#1e5631">Treballada</span>` : `<span class="pill" style="background:#f3dcdc;color:#912525">Pendent</span>`;
 
-     html += `<div class="card" style="padding:0;overflow:hidden;margin-bottom:16px">
-        <div style="background:var(--paper);padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:start;gap:12px">
-           <div style="font-size:14.5px;font-weight:600">${ce.id} · ${esc(ce.titulo)}</div>
-           <div style="flex-shrink:0">${ceStatus}</div>
-        </div>
-        <div style="padding:12px 16px" class="grid">
+     html += `<details class="card cob-ce" data-ce="${esc(ce.id)}" style="padding:0;overflow:hidden;margin-bottom:10px"${obrir?" open":""} ontoggle="cobRecordar('${escJS(grupo.id)}',this)">
+        <summary style="cursor:pointer;background:var(--paper);padding:11px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;list-style:none">
+           <div style="font-size:14.5px;font-weight:600;min-width:0">${ce.id} · ${esc(ce.titulo)}</div>
+           <div style="flex-shrink:0;display:flex;gap:8px;align-items:center;font-size:12.5px;font-weight:700" title="✓ avaluats dues vegades o més · ⚠️ una sola vegada · ✗ sense avaluar">${recompte}${ceStatus}</div>
+        </summary>
+        <div style="padding:12px 16px;border-top:1px solid var(--line)" class="grid">
      `;
 
      ce.criterios.forEach((cr, i) => {
         const acts = actsByCrit[cr.id] || [];
         let crStatus = "";
-        if (acts.length === 0) crStatus = `<span style="color:var(--danger);font-weight:600;font-size:13px">✗ Pendiente</span>`;
-        else if (acts.length === 1) crStatus = `<span style="color:var(--warning);font-weight:600;font-size:13px">⚠️ Eval. 1 sola vez</span>`;
-        else crStatus = `<span style="color:var(--accent-texto);font-weight:600;font-size:13px">✓ Evaluado (${acts.length})</span>`;
+        if (acts.length === 0) crStatus = `<span style="color:var(--danger);font-weight:600;font-size:13px">✗ Pendent</span>`;
+        else if (acts.length === 1) crStatus = `<span style="color:var(--warning);font-weight:600;font-size:13px">⚠️ Avaluat 1 sola vegada</span>`;
+        else crStatus = `<span style="color:var(--accent-texto);font-weight:600;font-size:13px">✓ Avaluat (${acts.length})</span>`;
         
         const borderStyle = i === ce.criterios.length - 1 ? 'border-bottom:none;padding-bottom:0' : 'border-bottom:1px dashed var(--line);padding-bottom:10px';
         
@@ -269,13 +281,13 @@ function renderCobertura(grupo){
               <div style="margin-bottom:6px"><strong>${cr.id}</strong> ${esc(cr.texto)}</div>
               <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
                  ${crStatus}
-                 ${acts.length > 0 ? `<div style="display:flex;gap:6px;flex-wrap:wrap">${acts.map(a => `<span class="chip" style="padding:3px 8px;font-size:11.5px;background:var(--paper)">${esc(a.nombre)} <span style="opacity:0.85">(${TRIMESTRES[a.trimestre]})</span></span>`).join("")}</div>` : '<span style="color:var(--mut);font-size:12.5px">Ninguna actividad asociada</span>'}
+                 ${acts.length > 0 ? `<div style="display:flex;gap:6px;flex-wrap:wrap">${acts.map(a => `<span class="chip" style="padding:3px 8px;font-size:11.5px;background:var(--paper)">${esc(a.nombre)} <span style="opacity:0.85">(${TRIMESTRES[a.trimestre]})</span></span>`).join("")}</div>` : '<span style="color:var(--mut);font-size:12.5px">Cap activitat associada</span>'}
               </div>
            </div>
         `;
      });
 
-     html += `</div></div>`;
+     html += `</div></details>`;
   });
 
   c.innerHTML = html;

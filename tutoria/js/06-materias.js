@@ -186,15 +186,70 @@ const PROPUESTA_DESTINOS = [
 ];
 
 // ===================== COLEGIO DE PROCEDENCIA =====================
-const CEIP_KNOWN = [
-  'CEIP Verge de la Font (Villalonga)',
+/* Auditoria 2026-12 (punt 21): la llista de col·legis ja no és fixa. Cada centre
+   la pot editar (✏️ al costat del desplegable): es guarda en este navegador i va
+   dins de les còpies. La de partida és l'adscripció que ja hi havia, amb els
+   topònims oficials. */
+const CEIP_DEFECTE = [
+  'CEIP Verge de la Font (Vilallonga)',
   'CEIP Sant Marc (Beniarjó)',
-  'CEIP La Murtera (Ador/Palma de Gandía)',
-  "CEIP Francesc Carròs (La Font d'en Carròs)",
-  'CRA Alfauir-Ròtova (Rótova)',
+  'CEIP La Murtera (Ador/Palma de Gandia)',
+  "CEIP Francesc Carròs (la Font d'en Carròs)",
+  'CRA Alfauir-Ròtova (Ròtova)',
   'CRA Alfauir-Ròtova (Alfauir)',
   'CRA Riu Vernissa (Llocnou de Sant Jeroni/Almiserà/Castellonet de la Conquesta)',
 ];
+/* Noms antics (amb topònims en castellà) → nous, per a l'alumnat ja guardat. */
+const CEIP_RENOMS = {
+  'CEIP Verge de la Font (Villalonga)': 'CEIP Verge de la Font (Vilallonga)',
+  'CEIP La Murtera (Ador/Palma de Gandía)': 'CEIP La Murtera (Ador/Palma de Gandia)',
+  "CEIP Francesc Carròs (La Font d'en Carròs)": "CEIP Francesc Carròs (la Font d'en Carròs)",
+  'CRA Alfauir-Ròtova (Rótova)': 'CRA Alfauir-Ròtova (Ròtova)',
+};
+const CEIP_KNOWN = [];
+function ceipCarregar(llista){
+  const net = Array.isArray(llista) ? llista.map(x=>String(x||'').trim()).filter(Boolean) : null;
+  CEIP_KNOWN.length = 0;
+  (net && net.length ? net : CEIP_DEFECTE).forEach(c => CEIP_KNOWN.push(CEIP_RENOMS[c] || c));
+}
+(function(){ let g=null; try { g = JSON.parse(localStorage.getItem('evalies_ceips')||'null'); } catch(e) {} ceipCarregar(g); })();
+function ceipGuardar(){
+  try { localStorage.setItem('evalies_ceips', JSON.stringify(CEIP_KNOWN)); } catch(e) {}
+  if (typeof markDirty === 'function') markDirty();
+}
+/* Canvia els noms antics en l'alumnat ja guardat (s'executa en carregar dades). */
+function ceipNormalitzarDades(){
+  Object.values(data||{}).forEach(grups => Object.values(grups||{}).forEach(llista => (llista||[]).forEach(a => {
+    if (a && CEIP_RENOMS[a.colegioProcedencia]) a.colegioProcedencia = CEIP_RENOMS[a.colegioProcedencia];
+  })));
+}
+/* Desplegable del formulari «Afegir alumne/a». */
+function ceipOmplirSelect(){
+  const sel = document.getElementById('mCeip'); if (!sel) return;
+  const v = sel.value;
+  sel.innerHTML = '<option value="">—</option>' + CEIP_KNOWN.map(c=>`<option value="${_tEsc(c)}">${_tEsc(c)}</option>`).join('') + '<option value="__otros__">Altres…</option>';
+  if ([...sel.options].some(o=>o.value===v)) sel.value = v;
+}
+function ceipEditar(){
+  const ov=document.createElement('div'); ov.className='tdlg-ov'; ov.style.zIndex=String(++_tDlgZ);
+  ov.innerHTML=`<div class="tdlg-box" role="dialog" aria-modal="true" aria-labelledby="ceipEdT" style="max-width:560px">
+    <h2 id="ceipEdT">🏫 Col·legis de procedència</h2>
+    <div class="tdlg-msg">Un col·legi per línia, amb el municipi entre parèntesis. Són els que ixen en el desplegable de cada alumne/a; si n'esborres un, l'alumnat que ja el tenia el conserva.</div>
+    <textarea class="tdlg-in" id="ceipEdTxt" rows="9" style="width:100%;font-family:inherit;resize:vertical">${_tEsc(CEIP_KNOWN.join('\n'))}</textarea>
+    <div class="tdlg-bar"><button class="tdlg-no" id="ceipEdDef" style="margin-right:auto">Tornar a la de partida</button><button class="tdlg-no" id="ceipEdNo">Cancel·lar</button><button class="tdlg-si" id="ceipEdOk">Guardar</button></div></div>`;
+  document.body.appendChild(ov);
+  const ta=ov.querySelector('#ceipEdTxt'), tanca=()=>ov.remove();
+  ov.querySelector('#ceipEdNo').onclick=tanca;
+  ov.onclick=e=>{ if(e.target===ov) tanca(); };
+  ov.querySelector('#ceipEdDef').onclick=()=>{ ta.value=CEIP_DEFECTE.join('\n'); };
+  ov.querySelector('#ceipEdOk').onclick=()=>{
+    ceipCarregar(ta.value.split(/\r?\n/));
+    ceipGuardar(); tanca(); ceipOmplirSelect();
+    if (typeof renderAll === 'function') renderAll();
+    if (typeof showToast === 'function') showToast('✓ Llista de col·legis guardada');
+  };
+  setTimeout(()=>ta.focus(),20);
+}
 
 // ===================== MATERIAS POR NIVEL =====================
 const MATERIAS_POR_NIVEL = {

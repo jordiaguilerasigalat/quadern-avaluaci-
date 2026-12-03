@@ -20,16 +20,19 @@ function renderTopBar(){
   const cambios = state.cambiosSinCopia||0;
   const copiaUrge = typeof copiaEstat==="function"? copiaEstat().urgeix : (diasSinCopia>7 || cambios>=40 || !state.lastBackupAt);
   const copiaTitulo = state.lastBackupAt?new Date(state.lastBackupAt).toLocaleString('ca-ES'):'Encara no has exportat cap còpia';
-  /* En Inici ja ix la targeta gran «Toca fer una còpia»: el botó groc no es repetix. */
+  /* Auditoria 2026-12 (punt 20): l'avís de còpia ja no és un xip a banda (feia
+     que la barra ocupara dues línies): el mateix botó «🛟 Còpies» es pinta en
+     groc i exporta d'un toc. En Inici ja ix la targeta gran «Toca fer una còpia». */
   const targetaInici = state.ui.appMode==="inicio" && typeof copiaRecordatoriHTML==="function" && !!copiaRecordatoriHTML();
-  const copiaBadge = targetaInici ? "" : copiaUrge
-    ? `<button class="tb-copia" onclick="exportarTodo()" title="${copiaTitulo}" aria-label="Convé exportar una còpia de seguretat (última: ${state.lastBackupAt?haceTiempo(state.lastBackupAt):'mai'})" style="border:none;border-radius:20px;padding:4px 11px;font-size:12px;font-weight:600;background:var(--warning-soft);color:var(--warning);border:1px solid var(--warning);cursor:pointer">⚠️<span class="tb-txt"> Convé exportar còpia (${state.lastBackupAt?haceTiempo(state.lastBackupAt):'mai'})</span></button>`
-    : `<span class="badge tb-fuera-movil" title="${copiaTitulo}">Còpia: ${haceTiempo(state.lastBackupAt)}</span>`;
+  const quanCopia = state.lastBackupAt?haceTiempo(state.lastBackupAt):'mai';
+  const copiaAvis = copiaUrge && !targetaInici;
+  const botoCopies = copiaAvis
+    ? `<button class="tb-copia" onclick="abrirCopias()" title="Convé exportar una còpia de seguretat (última: ${quanCopia})" aria-label="Còpies de seguretat: convé exportar-ne una (última: ${quanCopia})" style="border-radius:20px;padding:5px 12px;font-size:12.5px;font-weight:600;background:var(--warning-soft);color:var(--warning);border:1px solid var(--warning);cursor:pointer">⚠️<span class="tb-txt"> Còpies</span></button>`
+    : `<button class="ghost" onclick="abrirCopias()" title="Còpies de seguretat (última: ${copiaTitulo})" aria-label="Còpies de seguretat">🛟<span class="tb-txt"> Còpies</span></button>`;
   document.getElementById("backupBar").innerHTML = `
     <button class="ghost" style="border:1px solid var(--line)" onclick="irInicio()" aria-label="Inici">🏠<span class="tb-txt"> Inici</span></button>
-    ${copiaBadge}
     <select class="in" id="trimSel" style="padding:6px 9px" aria-label="Període" title="Període (avaluació) amb què treballes"></select>
-    <button class="ghost" onclick="abrirCopias()" title="Còpies de seguretat: exportar, importar, còpies automàtiques, PIN" aria-label="Còpies de seguretat">🛟<span class="tb-txt"> Còpies</span></button>
+    ${botoCopies}
     <button class="ghost" id="btnDeshacer" onclick="deshacer()" ${_pilaDeshacer.length?"":"disabled"} title="Desfer l'últim canvi (Ctrl/Cmd+Z)" aria-label="Desfer l'últim canvi" style="${_pilaDeshacer.length?"":"opacity:.45"}">↶</button>
     <button class="ghost" id="btnRehacer" onclick="rehacer()" ${_pilaRehacer.length?"":"disabled"} title="Refer (Ctrl/Cmd+Maj+Z)" aria-label="Refer" style="${_pilaRehacer.length?"":"opacity:.45"}">↷</button>
     <button class="ghost boto-ajuda" onclick="ajudaObrir()" title="Ajuda: com funciona el quadern" aria-label="Ajuda">?</button>`;

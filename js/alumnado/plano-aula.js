@@ -192,18 +192,7 @@ function renderAlumnos(grupo){
   const pap=grupo.papelera.alumnos;
   c.innerHTML=`<div class="card">
     <h2>Alumnat de ${esc(grupo.nombre)}</h2>
-    <p class="sub">Protección de datos: usa iniciales o número de expediente en lugar del nombre completo. Puedes editar apellidos y nombre por separado, marcar si un alumno/a es NESE (necesidad específica de apoyo educativo) e indicar el nivel de referencia en la materia, añadir observaciones internas o eliminar a cada alumno/a. Las observaciones son solo para ti: no se imprimen en ningún informe (para comentarios que sí se impriman, usa "Comentarios a la calificación" en la pestaña Resultados).</p>
-    <div class="flex" style="margin-bottom:16px;align-items:flex-end">
-      <div style="flex:1;min-width:160px">
-        <label style="display:block;font-size:12px;color:var(--mut);margin-bottom:3px">Apellidos</label>
-        <input class="in" id="alApellidos" style="width:100%" placeholder="Pérez Martínez">
-      </div>
-      <div style="flex:1;min-width:160px">
-        <label style="display:block;font-size:12px;color:var(--mut);margin-bottom:3px">Nombre</label>
-        <input class="in" id="alNombreP" style="width:100%" placeholder="Juan">
-      </div>
-      <button class="btn" onclick="addAlumno(); document.getElementById('alApellidos')?.focus()">Añadir</button>
-    </div>
+    <p class="sub" style="margin-bottom:10px">🔒 Usa inicials o número d'expedient en lloc del nom complet. Toca el nom per a obrir la fitxa; les observacions (✏️) només són per a tu i no s'imprimixen en cap informe.</p>
     <div class="flex" style="margin-bottom:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">
       ${grupo.alumnos.length>5?`<input class="in" id="alBuscar" style="width:100%;max-width:280px" placeholder="Cercar alumne/a…" oninput="filtrarAlumnos(this.value)">`:"<span></span>"}
       <div class="flex" style="gap:8px;flex-wrap:wrap">
@@ -291,11 +280,24 @@ function renderAlumnos(grupo){
               <div style="font-size:12px;color:var(--mut);margin:6px 0 4px">Observacions de l'alumne/a · ús intern, no s'imprimix</div>
               <textarea class="in" style="width:100%;min-height:80px;resize:vertical" placeholder="Notes privades per a tu sobre este alumne/a…" onchange="setObservacion('${a.id}',this.value)">${esc(a.observaciones||"")}</textarea>
             </td></tr>`:""}`;}).join("")
-        : `<tr><td colspan="${5+ALUM_COLUMNAS_OPCIONALES.filter(c=>alumColVisible(c.id)).length}" style="color:var(--mut);font-size:14px">Encara no hi ha alumnat. Afig el primer dalt, o usa la càrrega en bloc de més avall.</td></tr>`}
+        : `<tr><td colspan="${5+ALUM_COLUMNAS_OPCIONALES.filter(c=>alumColVisible(c.id)).length}" style="color:var(--mut);font-size:14px">Encara no hi ha alumnat. Afig el primer just davall, o una llista sencera en «Afegir-ne diversos alhora».</td></tr>`}
       </tbody>
     </table>
     <p id="alSinResultados" style="display:none;color:var(--mut);font-size:13.5px;margin-top:6px">Ningún alumno/a coincide con la búsqueda.</p>
-    </div></div>
+    </div>
+    <div class="flex" style="margin:14px 0 0;align-items:flex-end;padding-top:12px;border-top:1px solid var(--line)">
+      <div style="flex-basis:100%;font-size:13px;font-weight:700;margin-bottom:-4px">＋ Afegir un alumne/a</div>
+      <div style="flex:1;min-width:160px">
+        <label style="display:block;font-size:12px;color:var(--mut);margin-bottom:3px">Apellidos</label>
+        <input class="in" id="alApellidos" style="width:100%" placeholder="Pérez Martínez">
+      </div>
+      <div style="flex:1;min-width:160px">
+        <label style="display:block;font-size:12px;color:var(--mut);margin-bottom:3px">Nombre</label>
+        <input class="in" id="alNombreP" style="width:100%" placeholder="Juan">
+      </div>
+      <button class="btn" onclick="addAlumno(); document.getElementById('alApellidos')?.focus()">Añadir</button>
+    </div>
+  </div>
 
   <details class="card" ${grupo.alumnos.length?"":"open"}>
     <summary style="cursor:pointer"><h2 style="display:inline">Añadir varios a la vez</h2></summary>
