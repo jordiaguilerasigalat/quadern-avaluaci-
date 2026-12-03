@@ -147,13 +147,14 @@ function scoreCC(grupo,alId,cc){
   }
   return sw>0? sv/sw : null;
 }
+/* Nivell d'un percentatge del perfil (CE, competències clau). Auditoria 2026-12:
+   fa servir la mateixa escala qualitativa del grup (NA/S/B/N/E) que la
+   qualificació per competències, en compte d'una escala pròpia
+   (Excel·lent/Adequat/En procés), perquè a tota l'app hi haja una sola escala. */
 function nivel(grupo,p){
   if(p==null) return null;
-  const u=grupo.umbrales;
-  if(p>=u.excelente) return NIV.excelente;
-  if(p>=u.adecuado) return NIV.adecuado;
-  if(p>=u.enProceso) return NIV.enProceso;
-  return NIV.necesita;
+  const n=nivellQual(grupo,p/10); if(!n) return null;
+  return {etq:n.nom||n.abr,bg:n.bg,fg:n.fg,abr:n.abr};
 }
 
 /* =================================================================

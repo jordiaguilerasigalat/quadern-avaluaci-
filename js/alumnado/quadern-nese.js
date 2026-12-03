@@ -17,7 +17,7 @@ const QN_NIVELLS=[
   {id:"AE",label:"Assoliment excel·lent",v:4,nota:10,bg:"#c8e6c9",fg:"#14532d"},
   {id:"AN",label:"Assoliment notable",v:3,nota:7.5,bg:"#e6f2b3",fg:"#3f6212"},
   {id:"AS",label:"Assoliment suficient",v:2,nota:5,bg:"#ffe5a3",fg:"#854d0e"},
-  {id:"NA",label:"No assolit",v:1,nota:2.5,bg:"#f7a1aa",fg:"#7f1d1d"}
+  {id:"NA",label:"No assoleix",v:1,nota:2.5,bg:"#f7a1aa",fg:"#7f1d1d"}
 ];
 const QN_ESTRELLES={Inici:"★",Guiada:"★★",Autonomia:"★★★"};
 function qnNivell(id){ return QN_NIVELLS.find(n=>n.id===id)||null; }
@@ -243,7 +243,7 @@ function qnSeccioHTML(p){
     <div class="flex" style="justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">
       <div>
         <h2 style="font-size:15px;margin:0">📒 Quadern de reforç${d?` · dossier de ${esc(d.curs)}`:""}</h2>
-        <p class="sub" style="margin:2px 0 0">Marca les tasques fetes i com les ha fetes: <strong>AE</strong> excel·lent · <strong>AN</strong> notable · <strong>AS</strong> suficient · <strong>NA</strong> no assolit. Passa el ratolí pels codis per a veure el criteri.</p>
+        <p class="sub" style="margin:2px 0 0">Marca les tasques fetes i com les ha fetes: <strong>AE</strong> excel·lent · <strong>AN</strong> notable · <strong>AS</strong> suficient · <strong>NA</strong> no assoleix. Passa el ratolí pels codis per a vore el criteri.</p>
         ${typeof rfDossierAlumnatHTML==="function"? rfDossierAlumnatHTML("nese",qnCatalogo(p)) : ""}
       </div>
       <div style="min-width:170px">
@@ -374,7 +374,7 @@ function qnInformeHTML(p,alcance){
   const ces=pr.ces.map(e=>{ const n=qnNivellDeMitjana(e.mitjana); return `<tr><td>${esc(e.id)}</td><td>${esc(qnCETitol(p,e.id))}</td><td style="text-align:center">${e.fetes}/${e.total}</td><td style="text-align:center;font-weight:700">${n?n.id:"—"}</td></tr>`; }).join("");
   const llista=fetes.sort((a,b)=>String(a.data).localeCompare(String(b.data))).map(t=>{ const T=t.tema? qnTema(p,t.tema):null; return `<tr><td>${t.data?fmt2(t.data):"—"}</td><td>${T?`T${T.n} · `:""}${esc(t.titol)}</td><td>${esc((t.criteris||[]).join(", "))}</td><td style="text-align:center;font-weight:700">${t.assol||"—"}${t.ajuda?" *":""}</td><td style="font-size:12px">${esc(t.nota||"")}</td></tr>`; }).join("");
   return `<h2>Quadern de reforç</h2>
-    <p style="font-size:13px;color:#666">${pr.fetes} de ${pr.tasques.length} tasques fetes${alcance==="final"?" en tot el curs":" fins a esta avaluació"}. Nivells: AE excel·lent · AN notable · AS suficient · NA no assolit. * = amb ajuda.</p>
+    <p style="font-size:13px;color:#666">${pr.fetes} de ${pr.tasques.length} tasques fetes${alcance==="final"?" en tot el curs":" fins a esta avaluació"}. Nivells: AE excel·lent · AN notable · AS suficient · NA no assoleix. * = amb ajuda.</p>
     ${ces?`<table><thead><tr><th style="width:60px">CE</th><th>Competència específica</th><th>Tasques fetes</th><th>Nivell</th></tr></thead><tbody>${ces}</tbody></table>`:""}
     ${llista?`<h2>Tasques fetes${nomesTrim==null?"":" en la "+esc(TRIMESTRES[nomesTrim])}</h2><table><thead><tr><th style="width:80px">Data</th><th>Tasca</th><th>Criteris</th><th>Nivell</th><th>Nota</th></tr></thead><tbody>${llista}</tbody></table>`:""}`;
 }

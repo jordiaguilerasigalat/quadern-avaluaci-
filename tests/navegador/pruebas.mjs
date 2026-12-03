@@ -2300,7 +2300,7 @@ export const PRUEBAS = [
     }, ids);
     t.ok(r.seg[0] && (r.seg[1] === 'taula' && r.seg[2] === '' && r.seg[3]), '«+ Nova» d\'un apartat (Deures…) també torna a la taula', JSON.stringify(r.seg));
     t.ok(r.cols[0] === 'Examen 1' && r.cols[1] === 'Deures 1' && !r.cols.includes('Altra avaluació') && r.files === 3, "una columna per activitat de l'avaluació, ordenades per data, i una fila per alumne/a", JSON.stringify(r));
-    t.ok(r.f0[0] === '3,0' && r.f0[1] === '10,0' && r.bg[0] && r.bg[1] && r.bg[0] !== r.bg[1] && r.np === 'NP' && r.data === '05-10-26', 'notes, NP, data i colors', JSON.stringify(r));
+    t.ok(r.f0[0] === '3,0' && r.f0[1] === '10,0' && r.bg[0] && r.bg[1] && r.bg[0] !== r.bg[1] && r.np === 'NP' && r.data === '05/10/26', 'notes, NP, data i colors', JSON.stringify(r));
     t.ok(r.modal && r.despres[0] === 5 && r.despres[1] && r.despres[2] === '5,0', "tocar la nota obri l'activitat d'eixe alumne/a i el canvi es guarda i es veu en la taula", JSON.stringify(r));
     t.ok(r.seg && r.tancat && r.trim1.length === 1 && r.trim1[0] === 'Altra avaluació', 'navegar a l\'alumne/a següent i canviar d\'avaluació', JSON.stringify(r));
     t.ok(r.anarAct && r.tornat[0] === 'taula' && r.tornat[1] && r.tornat[2], '«＋ Nova activitat» crea l\'activitat en Activitats i torna a la taula amb la columna nova', JSON.stringify(r));
@@ -2383,6 +2383,35 @@ export const PRUEBAS = [
     t.ok(/Avaluació final · curs complet/.test(r.inf) && /1a av\./.test(r.inf) && !/Evaluación final · curso completo|ª ev\.|<th>Calificación<\/th>/.test(r.inf), 'informe de grup final: capçaleres compostes en valencià (la resta la traduïx el diccionari)', (r.inf.match(/.{0,60}(Evaluación final · curso completo|ª ev\.|<th>Calificación<\/th>|<th>Alumno\/a<\/th>).{0,30}/) || ['sense 1a av.'])[0]);
     t.ok(!/Competencia |Leyenda|Falta de motivación|Sin valorar/.test(r.cc) && /Competència en comunicació lingüística/.test(r.cc), 'llegenda i opcions del Pla de reforç en valencià');
     t.ok(!/Se suman|evaluación|media de los/.test(r.extra), 'Punts extra de l\'avaluació sense castellà', r.extra.slice(0, 200));
+    t.ok(!p.errores.length, 'sin errores de JavaScript', p.errores.slice(0, 3).join('; '));
+  } },
+  { nombre: 'auditoria-coherencia', descripcion: 'Auditoria 6-11: una sola escala de nivells, blocs i apartats lligats, un sol selector d\'avaluació, Corrector amb grups, decimals amb coma, Resum sense avís repetit', async fn(t) {
+    const p = await nuevaPagina(t.contexto);
+    const ids = await cuadernoConGrupo(p, t.url);
+    const r = await p.evaluate(ids => {
+      const out = {}; const g = state.grupos[0];
+      out.niv = [nivel(g, 96).etq, nivel(g, 72).etq, nivel(g, 30).etq];
+      out.escala = ESCALA.map(x => x.etq).join('|');
+      state.ui.appMode = 'competencial'; state.ui.grupoId = g.id; state.ui.tab = 'ajustes'; save(); render();
+      out.aj = document.getElementById('tabContent').innerText;
+      out.umbral = !!document.querySelector('[oninput^="setUmbral"]');
+      state.ui.tab = 'actividades'; save(); render(); out.act = document.getElementById('tabContent').innerText;
+      state.ui.tab = 'resultados'; save(); render(); out.selRes = getComputedStyle(document.getElementById('trimSel')).display;
+      state.ui.tab = 'taula'; save(); render(); out.selTaula = getComputedStyle(document.getElementById('trimSel')).display;
+      state.ui.appMode = 'biblioteca'; save(); render(); out.selBib = getComputedStyle(document.getElementById('trimSel')).display;
+      state.ui.appMode = 'competencial'; state.ui.tab = 'resumen'; save(); render(); out.res = document.getElementById('tabContent').innerText;
+      state.ui.appMode = 'corrector'; state.ui.grupoId = null; save(); render(); out.cor = document.getElementById('app').innerText;
+      out.data = tnDataCurta('2023-10-06');
+      return out;
+    }, ids);
+    t.ok(r.niv[0] === 'Excel·lent' && r.niv[1] === 'Notable' && r.niv[2] === 'No assoleix', 'el perfil en % usa l\'escala del grup (NA/S/B/N/E)', r.niv.join(', '));
+    t.ok(/^AE /.test(r.escala) && /NA /.test(r.escala), 'activitats amb els mateixos codis AE/AN/AS/NA', r.escala);
+    t.ok(/Com encaixen els nivells/.test(r.aj) && !r.umbral && !/Adequat/.test(r.aj), 'Ajustos: llegenda única, sense l\'escala Adequat/En procés');
+    t.ok(/En Activitats: Exàmens/.test(r.aj) && /Compta en el bloc/.test(r.act), 'Ajustos diu quins apartats d\'Activitats van a cada bloc i Activitats diu en quin bloc compta');
+    t.ok(r.selRes === 'none' && r.selTaula !== 'none' && r.selBib === 'none', 'selector d\'avaluació de dalt: no en Resultats (té el seu) ni en la Biblioteca', [r.selRes, r.selTaula, r.selBib].join('/'));
+    t.ok((r.res.match(/Programació d'Aula vinculada|Programación de Aula vinculada/g) || []).length === 1, 'Resum: l\'avís de programació no vinculada ix una sola vegada');
+    t.ok(/1º ESO A/.test(r.cor) && /exàmens?|examen/.test(r.cor), 'Corrector sense grup: llista els grups per a entrar-hi', r.cor.slice(0, 200));
+    t.ok(r.data === '06/10/23', 'dates curtes de la Taula amb barra', r.data);
     t.ok(!p.errores.length, 'sin errores de JavaScript', p.errores.slice(0, 3).join('; '));
   } },
 ];

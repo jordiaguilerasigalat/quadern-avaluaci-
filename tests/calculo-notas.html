@@ -185,8 +185,8 @@ function ejecutarPruebas() {
   comprobar('CE2: criterio 2.1', scoreCE(g, 'a1', 'CE2'), 90);
   comprobar('Competencia clave CCL: media de CE1 y CE2', scoreCC(g, 'a1', 'CCL'), ((220 / 3 + 40) / 2 + 90) / 2);
   comprobar('Competencia clave CD: solo CE1', scoreCC(g, 'a1', 'CD'), (220 / 3 + 40) / 2);
-  comprobar('Nivel de logro con 73 %', nivel(g, scoreCC(g, 'a1', 'CCL')) === NIV.adecuado, true);
-  comprobar('Nivel de logro con 57 %', nivel(g, scoreCC(g, 'a1', 'CD')) === NIV.enProceso, true);
+  comprobar('Nivel de logro con 73 % (escala NA/S/B/N/E del grupo: Notable)', nivel(g, scoreCC(g, 'a1', 'CCL')).abr, 'N');
+  comprobar('Nivel de logro con 57 % (Suficient)', nivel(g, scoreCC(g, 'a1', 'CD')).abr, 'S');
   comprobar('CE1 anual (solo hay datos en la 1.ª)', scoreCEAnual(g, 'a1', 'CE1'), (220 / 3 + 40) / 2);
   comprobar('conTrim deja el trimestre como estaba', state.ui.trim, 0);
 
