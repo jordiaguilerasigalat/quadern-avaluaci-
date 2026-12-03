@@ -1854,7 +1854,7 @@ export const PRUEBAS = [
       state.ui.appMode = 'competencial'; state.ui.tab = 'alumnos'; save(); render();
       const caixa = () => document.querySelector('#tablaAlumnos').closest('.scroll');
       const fila = n => document.querySelectorAll('#tablaAlumnos tbody tr[data-id]')[n];
-      window.scrollTo(0, 300); caixa().scrollTop = 500;
+      window.scrollTo(0, 200); caixa().scrollTop = 500;
       // Edició en la llista
       const id18 = fila(18).dataset.id; fila(18).querySelector('button.al-edit-nom').click();
       out.llistaEdit = [scrollY, caixa().scrollTop];
@@ -1880,7 +1880,7 @@ export const PRUEBAS = [
       const a = g.alumnos.find(x => x.id === id20); a.nese = true;
       state.planesNESE = [{ id: 'pn1', grupoId: g.id, alumnoId: id20, alumnoNombre: a.nombre, tipo: 'curricular', ciclo: '4', filas: [] }];
       save(); render();
-      window.scrollTo(0, 300); caixa().scrollTop = 500;
+      window.scrollTo(0, 200); caixa().scrollTop = 500;
       const boto = [...fila(20).querySelectorAll('button')].find(b => /NESE/.test(b.textContent));
       out.boto = !!boto; boto.click();
       out.nese = [state.ui.appMode, state.ui.neTab, state.ui.neId];
@@ -1894,12 +1894,12 @@ export const PRUEBAS = [
       neTornarAlGrup();
       return out;
     });
-    t.ok(r.llista[0] === 300 && r.llista[1] === 500 && r.llistaEdit.join() === '300,500' && r.nouNom, 'editar un nom en la llista (✏️) no mou la pantalla', JSON.stringify(r));
+    t.ok(r.llista[0] === 200 && r.llista[1] === 500 && r.llistaEdit.join() === '200,500' && r.nouNom, 'editar un nom en la llista (✏️) no mou la pantalla', JSON.stringify(r));
     t.ok(r.focus, 'el cursor es queda en la mateixa fila');
-    t.ok(r.fitxa[0] === 300 && r.fitxa[1] === 500 && r.focusFitxa, 'editar des de la fitxa i tancar-la deixa la llista on estava i el cursor en la fila', JSON.stringify(r.fitxa));
+    t.ok(r.fitxa[0] === 200 && r.fitxa[1] === 500 && r.focusFitxa, 'editar des de la fitxa i tancar-la deixa la llista on estava i el cursor en la fila', JSON.stringify(r.fitxa));
     t.ok(r.seguiment, 'el seguiment d\'un alumne/a no NESE obri la fitxa amb el resum');
     t.ok(r.boto && r.nese.join() === 'nese,detalle,pn1', 'un alumne/a NESE va directament a la pantalla del seu pla NESE', JSON.stringify(r.nese));
-    t.ok(r.tornar && r.tornat.join() === 'competencial,alumnos,300,500', '«Tornar» porta a la llista al mateix lloc', JSON.stringify(r.tornat));
+    t.ok(r.tornar && r.tornat.join() === 'competencial,alumnos,200,500', '«Tornar» porta a la llista al mateix lloc', JSON.stringify(r.tornat));
     t.ok(r.crear, 'un alumne/a NESE sense pla obri el formulari per a crear-lo');
     t.ok(!p.errores.length, 'sin errores de JavaScript', p.errores.slice(0, 3).join('; '));
   } },
