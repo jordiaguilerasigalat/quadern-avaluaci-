@@ -120,22 +120,24 @@ window.setNotaItaca=(alId,periodo,v)=>{
 function resCeldaItacaHTML(grupo,a,periodo,calc){
   const m=notaItacaManual(grupo,a.id,periodo), acta=calc==null? null : notaActa(calc,grupo);
   const canvi=m!=null && m!==acta;
-  return `<td onclick="event.stopPropagation()" style="white-space:nowrap"><input type="text" inputmode="decimal" autocomplete="off" class="in miniw" style="width:58px;${canvi?"border-color:var(--accent);font-weight:700;background:var(--accent-soft)":""}" placeholder="${acta==null?"":acta}" value="${m==null?"":String(m).replace(".",",")}" title="Nota per a ITACA. En blanc = la calculada (${acta==null?"sense nota":acta}). Escriu-ne una altra per a canviar-la a mà." aria-label="Nota ITACA de ${esc(a.nombre)} (${periodo==="final"?"final":TRIMESTRES[Number(periodo)]})" onchange="setNotaItaca('${a.id}','${periodo}',this.value)">${canvi?` <span title="Canviada a mà (calculada: ${acta==null?"—":acta})" style="font-size:12px">✍️</span>`:""}</td>`;
+  return `<td onclick="event.stopPropagation()" style="white-space:nowrap"><input type="text" inputmode="decimal" autocomplete="off" class="in miniw" style="width:46px;${canvi?"border-color:var(--accent);font-weight:700;background:var(--accent-soft)":""}" placeholder="${acta==null?"":acta}" value="${m==null?"":String(m).replace(".",",")}" title="Nota per a ITACA. En blanc = la calculada (${acta==null?"sense nota":acta}). Escriu-ne una altra per a canviar-la a mà." aria-label="Nota ITACA de ${esc(a.nombre)} (${periodo==="final"?"final":TRIMESTRES[Number(periodo)]})" onchange="setNotaItaca('${a.id}','${periodo}',this.value)">${canvi?` <span title="Canviada a mà (calculada: ${acta==null?"—":acta})" style="font-size:12px">✍️</span>`:""}</td>`;
 }
 function resBotonsFilaHTML(grupo,a,trim){
-  return `<td><button class="ghost small" style="border:1px solid var(--line)" title="Vore l'evolució de ${esc(a.nombre)} en esta avaluació" onclick="event.stopPropagation();verEvolucionAlumno('${a.id}')">👁️</button>${grupoTieneEntrega(grupo,a.id,trim)?`<span title="Informe entregado el ${fmt2(grupoTieneEntrega(grupo,a.id,trim).fecha)}" style="margin-left:4px;color:#1e5631;font-weight:700;font-size:13px">✓</span>`:""}</td>
-          <td><button class="ghost" onclick="event.stopPropagation();resInformeAlumne('${a.id}')">Informe</button></td>
-          <td><button class="ghost" onclick="event.stopPropagation();exportarInformeFinalAlumno('${a.id}')">Informe final</button></td>`;
+  /* Una sola columna amb tres botons xicotets (auditoria 2026-12, punt 16): abans
+     eren tres columnes i a 1366 px quedaven tallades. */
+  const ent=grupoTieneEntrega(grupo,a.id,trim);
+  const bt=(ico,tit,fn)=>`<button class="ghost small" style="border:1px solid var(--line);padding:4px 8px" title="${tit}" aria-label="${tit}" onclick="event.stopPropagation();${fn}('${a.id}')">${ico}</button>`;
+  return `<td><span style="display:inline-flex;gap:4px;align-items:center">${bt("👁️",`Evolució de ${esc(a.nombre)} en esta avaluació`,"verEvolucionAlumno")}${bt("📄",`Informe de ${esc(a.nombre)} de la ${TRIMESTRES[trim]} (PDF)`,"resInformeAlumne")}${bt("🎓",`Informe final de curs de ${esc(a.nombre)} (PDF)`,"exportarInformeFinalAlumno")}${ent?`<span title="Informe entregat el ${fmt2(ent.fecha)}" style="color:#1e5631;font-weight:700;font-size:13px">✓</span>`:""}</span></td>`;
 }
 function resTaulaClasseHTML(grupo,al,trim){
   const v=resVista();
-  const fila=(a,cos)=>`<tr style="cursor:pointer;${a.id===(al&&al.id)?'background:var(--surface-2)':''}" onclick="irAAlumnoResultados('${a.id}')" title="Vore i editar l'informe de ${esc(a.nombre)} davall"><td><strong><button type="button" class="nom-fitxa" title="Obrir la fitxa de ${esc(a.nombre)} (totes les notes i el seguiment)" onclick="event.stopPropagation();obrirFitxaAlumne('${escJS(a.id)}')">${avatarAlumneHTML(a)}${esc(a.nombre)}</button></strong>${neseBadgeHTML(a)}</td>${cos}</tr>`;
+  const fila=(a,cos)=>`<tr class="${a.id===(al&&al.id)?'sel':''}" style="cursor:pointer" onclick="irAAlumnoResultados('${a.id}')" title="Vore i editar l'informe de ${esc(a.nombre)} davall"><td><strong><button type="button" class="nom-fitxa" title="Obrir la fitxa de ${esc(a.nombre)} (totes les notes i el seguiment)" onclick="event.stopPropagation();obrirFitxaAlumne('${escJS(a.id)}')">${avatarAlumneHTML(a)}${esc(a.nombre)}</button></strong>${neseBadgeHTML(a)}</td>${cos}</tr>`;
   const finalCurs=state.ui.resInfFinal===true;
   if(v==="blocs"){
     const bl=grupo.bloques||[];
     /* Amb «Avaluació final»: nota de cada bloc en tot el curs i la nota final. */
     const nb=(a,b)=>finalCurs? notaBloqueFinal(grupo,a.id,b.id) : notaBloque(grupo,a.id,b.id,trim);
-    return `${finalCurs?`<p class="sub" style="margin:0 0 6px">Final de curs: nota de cada bloc amb les tres avaluacions (mitjana ponderada com la nota final, amb les recuperacions). La columna «Nota final» és la mitjana ponderada de les avaluacions.</p>`:""}<div style="overflow-x:auto"><table>
+    return `${finalCurs?`<p class="sub" style="margin:0 0 6px">Final de curs: nota de cada bloc amb les tres avaluacions (mitjana ponderada com la nota final, amb les recuperacions). La columna «Nota final» és la mitjana ponderada de les avaluacions.</p>`:""}<div style="overflow-x:auto"><table class="res-notes">
       <thead><tr><th>Alumne/a</th>${bl.map(b=>`<th title="${esc(b.label)} · ${b.inactiu?"desactivat":(b.peso||0)+" %"}">${esc(b.label)}<div class="sub" style="margin:0;font-weight:400;font-size:11.5px">${b.inactiu?"desactivat":(b.peso||0)+" %"}</div></th>`).join("")}<th>${finalCurs?"Nota final":TRIMESTRES[trim]}</th></tr></thead>
       <tbody>${grupo.alumnos.map(a=>fila(a,bl.map(b=>`<td style="${b.inactiu?"opacity:.55":""}">${fmt(nb(a,b))}</td>`).join("")+`<td><strong>${fmt(finalCurs? notaFinal(grupo,a.id) : notaTrimestre(grupo,a.id,trim))}</strong></td>`)).join("")}</tbody>
     </table></div>`;
@@ -152,7 +154,7 @@ function resTaulaClasseHTML(grupo,al,trim){
     const tf=finalCurs? 2 : trim;
     const cel=(x,a,ce)=>x==null? cel0(x) : `<button type="button" class="res-cebtn" title="Vore en quines activitats s'ha treballat ${ce?esc(ce.id):"cada CE"} i quin pes té" aria-label="${ce?esc(ce.id):"Global"} de ${esc(a.nombre)}: d'on ix la nota" onclick="event.stopPropagation();${ce?`resDetallCE('${escJS(a.id)}','${escJS(ce.id)}',${tf})`:`resDetallGlobalCE('${escJS(a.id)}',${tf})`}">${cel0(x)}</button>`;
     return `<p class="sub" style="margin:0 0 6px">Nota de cada CE amb tot el que s'ha treballat fins a ${finalCurs?"":"la "}${fins} (mitjana dels seus criteris; en els exàmens, de les preguntes lligades a cada criteri). La columna «Global» és la mitjana ponderada de les CE (pesos en Ajustos). <strong>Toca una nota</strong> per a vore en quines activitats s'ha treballat i quin pes té cada una.</p>
-    <div style="overflow-x:auto"><table>
+    <div style="overflow-x:auto"><table class="res-notes">
       <thead><tr><th>Alumne/a</th>${usades.map(ce=>`<th title="${esc(ce.titulo)}">${esc(ce.id)}</th>`).join("")}<th title="Mitjana ponderada de les CE">Global</th></tr></thead>
       <tbody>${grupo.alumnos.map(a=>fila(a,usades.map(ce=>`<td>${cel(val[a.id][ce.id],a,ce)}</td>`).join("")+`<td><strong>${cel(notaPorCE(grupo,a.id,trims),a,null)}</strong></td>`)).join("")}</tbody>
     </table></div>`;
@@ -167,13 +169,13 @@ function resTaulaClasseHTML(grupo,al,trim){
   const titItacaF="Nota final que posaràs en ITACA. En blanc = la calculada; escriu-ne una altra per a canviar-la a mà. És la que va a «Exportar notes (CSV)».";
   const fin=`${th(ETQ_QUANT,"Nota numèrica final: mitjana ponderada de les tres avaluacions",true)}${th("Qualificació (acta)","Qualificació i nota d'acta (entera) de la nota final")}${q?th(ETQ_QUAL,"Qualificació per competències de tot el curs"):""}${th("ITACA",titItacaF)}`;
   const nFin=3+(q?1:0);
-  const acc=`${th("Evolució","Gràfica de l'evolució de l'alumne/a",true)}${th("Informe","Informe de l'avaluació (PDF)")}${th("Informe final","Informe final de curs (PDF)")}`;
+  const acc=th("Evolució · informe · final","👁️ Evolució · 📄 Informe de l'avaluació (PDF) · 🎓 Informe final de curs (PDF)",true);
   const celFin=(a,f)=>td(`${fmt(f)}${extraEvalBadgeHTML(grupo,a.id,"final")}`,true)+td(pillCuant(f))+(q?td(pillQual(grupo,a.id,"final")):"")+resCeldaItacaHTML(grupo,a,"final",f);
   const nota=`<p class="sub" style="margin:0 0 6px">${q?`<strong>Per continguts (quantitativa)</strong> = nota numèrica (instruments i blocs) · <strong>Per competències (qualitativa)</strong> = acumulada fins a eixa avaluació, a partir dels criteris (per això pot no coincidir amb la quantitativa) · `:""}<strong>ITACA</strong> = la que es passa a ITACA (en blanc, la calculada; es pot canviar a mà).</p>`;
   if(finalCurs){
     const perAv=1+(q?1:0);
-    return nota+`<div style="overflow-x:auto"><table>
-      <thead><tr><th rowspan="2" scope="col">Alumne/a</th>${[0,1,2].map(t=>thG(TRIMESTRES[t],perAv)).join("")}${thG("Final de curs",nFin,"Nota final del curs")}${thG("Accions",3)}</tr>
+    return nota+`<div style="overflow-x:auto"><table class="res-notes">
+      <thead><tr><th rowspan="2" scope="col">Alumne/a</th>${[0,1,2].map(t=>thG(TRIMESTRES[t],perAv)).join("")}${thG("Final de curs",nFin,"Nota final del curs")}${thG("Accions",1)}</tr>
       <tr>${[0,1,2].map(t=>th(ETQ_QUANT,"Nota numèrica de la "+TRIMESTRES[t],true)+(q?th(ETQ_QUAL,titQual(t)):"")).join("")}${fin}${acc}</tr></thead>
       <tbody>${grupo.alumnos.map(a=>{ const f=notaFinal(grupo,a.id);
         return fila(a,[0,1,2].map(t=>td(`${fmt(notaTrimestre(grupo,a.id,t))}${extraEvalBadgeHTML(grupo,a.id,t)}`,true)+(q?td(pillQual(grupo,a.id,t)):"")).join("")
@@ -181,8 +183,8 @@ function resTaulaClasseHTML(grupo,al,trim){
     </table></div>`;
   }
   const nAv=2+(q?1:0);
-  return nota+`<div style="overflow-x:auto"><table>
-      <thead><tr><th rowspan="2" scope="col">Alumne/a</th>${thG(TRIMESTRES[trim],nAv)}${thG("Final de curs",nFin,"Nota final del curs (mitjana de les avaluacions)")}${thG("Accions",3)}</tr>
+  return nota+`<div style="overflow-x:auto"><table class="res-notes">
+      <thead><tr><th rowspan="2" scope="col">Alumne/a</th>${thG(TRIMESTRES[trim],nAv)}${thG("Final de curs",nFin,"Nota final del curs (mitjana de les avaluacions)")}${thG("Accions",1)}</tr>
       <tr>${th(ETQ_QUANT,"Nota numèrica de la "+TRIMESTRES[trim]+" (mitjana ponderada dels blocs)",true)}${q?th(ETQ_QUAL,titQual(trim)):""}${th("ITACA","Nota que posaràs en ITACA per a la "+TRIMESTRES[trim]+". En blanc = la calculada; escriu-ne una altra per a canviar-la a mà. És la que va a «Exportar notes (CSV)».")}${fin}${acc}</tr></thead>
       <tbody>${grupo.alumnos.map(a=>{const t=notaTrimestre(grupo,a.id,trim),f=notaFinal(grupo,a.id);
         return fila(a,td(`${fmt(t)}${extraEvalBadgeHTML(grupo,a.id,trim)}${avisoBloquesHTML(grupo,a.id,trim)}`,true)+(q?td(pillQual(grupo,a.id,trim)):"")+resCeldaItacaHTML(grupo,a,String(trim),t)

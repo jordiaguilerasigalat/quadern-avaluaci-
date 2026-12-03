@@ -149,6 +149,15 @@
 
   /* Tabla de Alumnado: cabecera fija, columnas redimensionables y ordenables */
   #tablaAlumnos{table-layout:fixed}
+  /* Resultats → Notes i informes (auditoria 2026-12, punt 16): noms en una línia,
+     columna del nom fixa en desplaçar la taula i capçaleres més estretes. */
+  .res-notes th,.res-notes td{padding:7px 8px}
+  .res-notes td{white-space:nowrap}
+  .res-notes thead th[scope="col"]{white-space:normal;max-width:100px;line-height:1.25;letter-spacing:.03em;font-size:10.5px}
+  .res-notes td:first-child{white-space:normal;min-width:170px;max-width:215px}
+  .res-notes td:first-child .nom-fitxa{white-space:nowrap}
+  .res-notes td:first-child,.res-notes thead tr:first-child th:first-child{position:sticky;left:0;z-index:1;background:var(--card);box-shadow:1px 0 0 var(--line)}
+  .res-notes tr.sel td{background:var(--surface-2)}
   #tablaAlumnos thead th{position:sticky;top:0;z-index:3;background:var(--card);box-shadow:0 1px 0 var(--border-soft)}
   #tablaAlumnos th .alum-col-resizer{position:absolute;right:0;top:0;bottom:0;width:6px;cursor:col-resize;background:transparent;transition:background .15s;z-index:2}
   #tablaAlumnos th .alum-col-resizer:hover{background:var(--accent);opacity:.7}
@@ -567,6 +576,13 @@
     #backupBar #trimSel{flex:1 1 auto;min-width:0;padding:5px 6px!important;font-size:13px}
     #backupBar .tb-copia{padding:4px 9px!important}
     .crono-fab{width:48px;height:48px;font-size:20px;border-width:2px;right:12px;bottom:12px}
+    /* Auditoria 2026-12 (punt 17): en el mòbil els botons flotants (← i ⏱) tapaven
+       noms en la Taula i en Resultats. Són més xicotets, s'aparten en baixar la
+       pàgina i tornen en pujar, i la pàgina té marge baix per a no tapar l'última fila. */
+    .home-fab{height:40px;padding:0 13px;left:12px;bottom:12px}
+    .home-fab,.crono-fab{transition:transform .2s ease,opacity .2s ease}
+    body.fab-amagat .home-fab:not(.crono-corriendo),body.fab-amagat .crono-fab:not(.crono-corriendo){transform:translateY(90px);opacity:0;pointer-events:none}
+    #app{padding-bottom:72px}
     .crono-fab.crono-corriendo{font-size:13px}
     .crono-panel{bottom:68px}
     /* Resultados: los botones de exportar en una fila que se desliza, para que la tabla quede a la vista */
@@ -836,3 +852,7 @@ body[data-tema="oscuro"]{--qualnum:#9aa3b5}
   .seg-chips{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;scroll-snap-type:x proximity}
   .seg-chips .gpill{flex:0 0 auto;scroll-snap-align:center}
 }
+/* Cobertura de criteris: una CE plegable per targeta (auditoria 2026-12, punt 18) */
+.cob-ce>summary::-webkit-details-marker{display:none}
+.cob-ce>summary>div:first-child::before{content:"▸";display:inline-block;margin-right:8px;color:var(--mut);transition:transform .15s}
+.cob-ce[open]>summary>div:first-child::before{transform:rotate(90deg)}

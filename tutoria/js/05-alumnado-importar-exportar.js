@@ -15,6 +15,7 @@ function openAddAlumno() {
   document.getElementById('mNESE').value = '';
   document.getElementById('mCompensatoria').value = '';
   const ml = document.getElementById('mLengua'); if (ml) ml.value = '';
+  if (typeof ceipOmplirSelect === 'function') ceipOmplirSelect();
   const mc = document.getElementById('mCeip'); if (mc) mc.value = '';
   const mo = document.getElementById('mCeipOtros'); if (mo) { mo.value = ''; mo.style.display = 'none'; }
   document.getElementById('modalOverlay').classList.add('open');

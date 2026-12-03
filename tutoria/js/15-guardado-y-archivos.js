@@ -25,6 +25,7 @@ function buildState(includeImages = true, includeActas = true) {
     evalDates,
     calEventos,
     materiasCustom: _materiasCustom || {},
+    ceips: CEIP_KNOWN.slice(),
     obsGrupoData: window._obsGrupoData || {},
     asistenciaData: window._asistenciaData || {},
     planosGrupo: window._planosGrupo || {},
@@ -261,6 +262,8 @@ function loadFromLocalStorage() {
       if (saved.convivenciaData) { if (!window._convivenciaData) window._convivenciaData = {}; Object.assign(window._convivenciaData, saved.convivenciaData); }
       // Restaurar el resto del estado (antes se perdía al pulsar "Continuar")
       if (saved.materiasCustom) { Object.assign(_materiasCustom, saved.materiasCustom); }
+      if (Array.isArray(saved.ceips)) { ceipCarregar(saved.ceips); try { localStorage.setItem('evalies_ceips', JSON.stringify(CEIP_KNOWN)); } catch(e) {} }
+      ceipNormalitzarDades();
       if (saved.obsGrupoData)   { if (!window._obsGrupoData)   window._obsGrupoData   = {}; Object.assign(window._obsGrupoData,   saved.obsGrupoData); }
       if (saved.asistenciaData) { if (!window._asistenciaData) window._asistenciaData = {}; Object.assign(window._asistenciaData, saved.asistenciaData); }
       if (saved.planosGrupo) { if (!window._planosGrupo) window._planosGrupo = {}; Object.assign(window._planosGrupo, saved.planosGrupo); }
@@ -663,6 +666,8 @@ function applyFilePayload(parsed) {
   if (parsed.tutores) Object.assign(tutores, parsed.tutores);
   if (parsed.evalDates) Object.assign(evalDates, parsed.evalDates);
   if (parsed.vacantesCfg) { _vacMergeCfg(parsed.vacantesCfg); }
+  if (Array.isArray(parsed.ceips)) { ceipCarregar(parsed.ceips); try { localStorage.setItem('evalies_ceips', JSON.stringify(CEIP_KNOWN)); } catch(e) {} }
+  ceipNormalitzarDades();
   if (parsed.materiasCustom) {
     Object.keys(_materiasCustom).forEach(k => delete _materiasCustom[k]);
     Object.assign(_materiasCustom, parsed.materiasCustom);
