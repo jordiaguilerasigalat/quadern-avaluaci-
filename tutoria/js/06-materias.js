@@ -507,7 +507,7 @@ function renderMaterias() {
           <div style="font-family:inherit;font-size:20px;font-weight:800;color:var(--text);letter-spacing:-0.5px;">⚙ Plantilla de Materias</div>
           <div style="font-size:12px;color:var(--text2);margin-top:4px;">Personaliza las materias disponibles por nivel para tu centro. Los cambios afectan a los selectores de materias pendientes. <span style="color:var(--text3)">○ = nivel no creado todavía como pestaña, pero su plantilla está disponible como referencia para "Pend. Ant.".</span></div>
         </div>
-        <button class="btn btn-ghost btn-sm" onclick="(async()=>{if(await confirmar('¿Restaurar TODAS las materias a los valores por defecto?')){_materiasCustom={};saveMateriaCustom();renderMaterias();showToast('↺ Todas las materias restauradas');}})()">↺ Restaurar todo</button>
+        <button class="btn btn-ghost btn-sm" onclick="(async()=>{if(await confirmar('Vols tornar totes les matèries als valors per defecte?')){_materiasCustom={};saveMateriaCustom();renderMaterias();showToast('↺ Totes les matèries restaurades');}})()">↺ Restaurar todo</button>
       </div>
 
       <div class="mat-level-tabs">${levelTabs}</div>
@@ -630,7 +630,7 @@ function renderMaterias() {
     const blob = new Blob([payload], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `materias_${nivel.replace(/[^a-zA-Z0-9]/g,'_')}.json`;
+    a.download = `materies_${nivel.replace(/[^a-zA-Z0-9]/g,'_')}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
     showToast(`⬇ Plantilla de ${nivel} exportada`);

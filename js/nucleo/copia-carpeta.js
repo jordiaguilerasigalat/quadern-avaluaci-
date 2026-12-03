@@ -25,7 +25,10 @@
 const CC_CLAVE_IDB="carpetaCopias";          // en el almacén «kv» (IndexedDB)
 const CC_MAX_ARCHIVOS=10;
 const CC_ESPERA_MS=2*60*1000;                // copia como mucho cada 2 minutos tras un cambio
-const CC_PREFIJO="copia-cuaderno-auto-";
+const CC_PREFIJO="copia-quadern-auto-";
+/* Les còpies d'abans es deien «copia-cuaderno-…»: es continuen reconeixent i podant. */
+const CC_PREFIJOS=[CC_PREFIJO,"copia-cuaderno-auto-"];
+const _ccEsPropia=n=>CC_PREFIJOS.some(p=>n.startsWith(p)) && n.endsWith("-"+ccDispositivo()+".json");
 let _ccHandle=null, _ccEstado="no", _ccTimer=null, _ccPendiente=false, _ccUltima=0, _ccError="";
 let _ccMasReciente=null, _ccIgnorarReciente=false;
 const CC_CLAVE_CIFRADO_IDB="carpetaClave";   // {sal,iter,clave}: clave AES no extraíble (IndexedDB)
@@ -69,7 +72,7 @@ async function ccIniciar(){
 async function _ccArchivos(){
   const lista=[];
   for await (const [nombre,h] of _ccHandle.entries()){
-    if(h.kind!=="file" || !/^copia-cuaderno-.*\.json$/i.test(nombre)) continue;
+    if(h.kind!=="file" || !/^copia-(cuaderno|quadern)-.*\.json$/i.test(nombre)) continue;
     try{ const f=await h.getFile(); lista.push({nombre,h,f,fecha:f.lastModified}); }catch(e){}
   }
   return lista.sort((a,b)=>b.fecha-a.fecha);
@@ -116,7 +119,7 @@ async function ccEscribir(){
   }
 }
 async function _ccPodar(){
-  const propias=(await _ccArchivos()).filter(a=>a.nombre.startsWith(CC_PREFIJO) && a.nombre.endsWith("-"+ccDispositivo()+".json"));
+  const propias=(await _ccArchivos()).filter(a=>_ccEsPropia(a.nombre));
   for(const a of propias.slice(CC_MAX_ARCHIVOS)){ try{ await _ccHandle.removeEntry(a.nombre); }catch(e){} }
 }
 
@@ -163,7 +166,7 @@ async function ccActivarCifrado(pass){
 /* Copias automáticas de ESTE dispositivo que siguen sin cifrar en la carpeta (de antes de activar el cifrado). */
 async function _ccPropiasSinCifrar(){
   const out=[];
-  for(const a of (await _ccArchivos()).filter(a=>a.nombre.startsWith(CC_PREFIJO) && a.nombre.endsWith("-"+ccDispositivo()+".json"))){
+  for(const a of (await _ccArchivos()).filter(a=>_ccEsPropia(a.nombre))){
     try{ const inicio=await a.f.slice(0,400).text(); if(!inicio.includes(CIFRADO_FORMATO)) out.push(a); }catch(e){}
   }
   return out;

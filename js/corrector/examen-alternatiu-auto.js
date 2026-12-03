@@ -183,12 +183,12 @@ function _eaPrompt(general,o,criteris){
   const regles=[
     `Fes un examen alternatiu ${dif}, que avalue els mateixos aprenentatges i criteris que l'original, però amb preguntes diferents: canvia les dades, el context i la redacció perquè no es puga copiar de l'original.`,
     "Format del text: HTML en línia; només pots usar <b>, <i>, <u>, <sub> i <sup> (fórmules químiques amb <sub>: H<sub>2</sub>O; potències amb <sup>: 10<sup>5</sup>). Separa paràgrafs amb \\n.",
-    "Els blocs \"image\" són imatges fixes que no pots veure ni canviar: deixa'ls on estan i fes que la pregunta que els acompanya continue tenint sentit amb eixa imatge (o no la mencionis si ja no cal).",
+    "Els blocs \"image\" són imatges fixes que no pots vore ni canviar: deixa'ls on estan i fes que la pregunta que els acompanya continue tenint sentit amb eixa imatge (o no la mencionis si ja no cal).",
     o.nova
       ? `Pots canviar l'estructura: afegir, llevar o reordenar preguntes i subpreguntes. Els blocs nous porten "id" nou (per exemple "nou1", "nou2"…). Tipus permesos: section, question, subquestion, text, table, lines, box, spacer, image (només les existents). Posa "points" a cada pregunta o subpregunta que puntue; el total ha de sumar ${total||10} punts. Posa en "crit" els criteris d'avaluació de la llista que avalua cada pregunta.`
       : "Mantín EXACTAMENT la mateixa estructura: els mateixos blocs amb el mateix \"id\" i \"type\", en el mateix ordre i niuament, amb els mateixos \"points\" i \"crit\". Només reescrius els camps de text (title, text, caption, cells). Cada pregunta ha de valer el mateix i avaluar el mateix que l'original.",
     o.indicacions? "Indicacions del professor/a: "+o.indicacions : "",
-    "Respon amb aquest JSON: {\"body\":[…blocs amb el mateix format que l'entrada…],\"resum\":\"una frase sobre què has canviat\",\"solucions\":[{\"id\":\"id de la pregunta o subpregunta\",\"text\":\"solució breu, amb el resultat numèric\"}]}"
+    "Respon amb este JSON: {\"body\":[…blocs amb el mateix format que l'entrada…],\"resum\":\"una frase sobre què has canviat\",\"solucions\":[{\"id\":\"id de la pregunta o subpregunta\",\"text\":\"solució breu, amb el resultat numèric\"}]}"
   ].filter(Boolean);
   const user="Regles:\n- "+regles.join("\n- ")
     +(o.nova&&criteris.length? "\n\nCriteris d'avaluació disponibles:\n"+criteris.map(c=>`${c.id}: ${c.texto}`).join("\n") : "")
@@ -296,14 +296,14 @@ function eaPanellIAHTML(){
     </div>
     <label style="display:block;font-size:12.5px;color:var(--mut);font-weight:500;margin-top:8px">Indicacions (opcional)<textarea class="in" id="altIAInd" rows="2" style="width:100%;margin-top:4px;font-family:inherit" placeholder="Per exemple: sense la pregunta de gràfiques; més exercicis de mols"></textarea></label>
     <label style="display:block;font-size:12.5px;color:var(--mut);font-weight:500;margin-top:8px">La teua clau de Claude (API)<input class="in" id="altIAClau" type="password" autocomplete="off" spellcheck="false" style="width:100%;margin-top:4px" placeholder="sk-ant-…" value="${esc(clau)}"></label>
-    <label style="display:flex;gap:6px;align-items:center;font-size:12.5px;margin-top:4px"><input type="checkbox" id="altIARec" ${clau||!eaHaPreguntat()?"checked":""}> Recordar-la en aquest dispositiu</label>
+    <label style="display:flex;gap:6px;align-items:center;font-size:12.5px;margin-top:4px"><input type="checkbox" id="altIARec" ${clau||!eaHaPreguntat()?"checked":""}> Recordar-la en este dispositiu</label>
     <details style="font-size:12.5px;margin-top:6px"><summary style="cursor:pointer">Com aconseguir la clau</summary>
       <ol style="margin:6px 0 0;padding-left:20px;line-height:1.5">
         <li>Entra en <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a> i crea un compte (és diferent de la subscripció a Claude).</li>
         <li>En <b>Billing</b>, afig saldo (amb 5 $ en tens per a molts exàmens).</li>
         <li>En <b>API keys</b>, «Create key»: copia-la i apega-la ací.</li>
       </ol></details>
-    <p class="sub" style="margin:8px 0 0">🔒 Només s'envia el text de les preguntes (sense noms, notes ni imatges). La clau es queda en aquest navegador i no va en les còpies de seguretat.</p>
+    <p class="sub" style="margin:8px 0 0">🔒 Només s'envia el text de les preguntes (sense noms, notes ni imatges). La clau es queda en este navegador i no va en les còpies de seguretat.</p>
     <p id="altIAEstat" role="status" style="font-size:13px;margin:8px 0 0"></p>
   </div>`;
 }

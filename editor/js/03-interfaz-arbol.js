@@ -37,7 +37,7 @@ function queueSave() {
     }
     const ok = saveExamLocal(S.exam);
     const t = new Date().toLocaleTimeString('ca-ES', { hour: '2-digit', minute: '2-digit' });
-    $('#status').textContent = ok ? `Guardat en aquest navegador · ${t}` : 'No s\'ha pogut guardar ací: usa «Guardar arxiu»';
+    $('#status').textContent = ok ? `Guardat en este navegador · ${t}` : 'No s\'ha pogut guardar ací: usa «Guardar arxiu»';
     $('#status').style.color = ok ? '' : 'var(--danger)';
   }, 500);
 }

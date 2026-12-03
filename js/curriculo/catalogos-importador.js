@@ -130,87 +130,87 @@ function slugCatalogo(materia,curso){
   return "custom_"+(base||uid());
 }
 function ejemploCatalogoTexto(){
-  return `MATERIA: Matemáticas
-CURSO: 2º ESO
+  return `MATÈRIA: Matemàtiques
+CURS: 2n ESO
 
-BLOQUES
-Pruebas y exámenes = 60
-Trabajo diario y cuaderno = 30
-Actitud y participación = 10
+BLOCS
+Proves i exàmens = 60
+Treball diari i quadern = 30
+Actitud i participació = 10
 
-CE1: Interpretar y transmitir información cuantitativa, espacial y de incertidumbre analizando textos, gráficos y datos matemáticos | CCL, STEM
-1.1: Interpretar y describir informaciones, datos y argumentaciones que contengan elementos matemáticos.
-1.2: Reconocer y comprender el papel de las matemáticas en el mundo, emitiendo juicios fundamentados.
-SABERES:
-- Lectura e interpretación de tablas, gráficos y diagramas estadísticos sencillos.
-- Estimación y redondeo de cantidades en contextos cotidianos.
+CE1: Interpretar i transmetre informació quantitativa, espacial i d'incertesa analitzant textos, gràfics i dades matemàtiques | CCL, STEM
+1.1: Interpretar i descriure informacions, dades i argumentacions que continguen elements matemàtics.
+1.2: Reconéixer i comprendre el paper de les matemàtiques en el món, emetent judicis fonamentats.
+SABERS:
+- Lectura i interpretació de taules, gràfics i diagrames estadístics senzills.
+- Estimació i arredoniment de quantitats en contextos quotidians.
 
-CE2: Utilizar el razonamiento y la argumentación para investigar y resolver problemas, seleccionando y aplicando estrategias adecuadas | STEM, CPSAA
-2.1: Emplear estrategias de resolución (ensayo-error, particularización, patrones…) en situaciones de la vida cotidiana.
-2.2: Comprobar la validez matemática de las soluciones a un problema.
-2.3: Formular conjeturas y proponer razonamientos para su verificación.`;
+CE2: Utilitzar el raonament i l'argumentació per a investigar i resoldre problemes, seleccionant i aplicant estratègies adequades | STEM, CPSAA
+2.1: Emprar estratègies de resolució (assaig-error, particularització, patrons…) en situacions de la vida quotidiana.
+2.2: Comprovar la validesa matemàtica de les solucions d'un problema.
+2.3: Formular conjectures i proposar raonaments per a verificar-les.`;
 }
 function plantillaCatalogoTexto(){
   return `# ======================================================================
-# PLANTILLA PARA IMPORTAR UNA MATERIA · Evaluación por competencias
+# PLANTILLA PER A IMPORTAR UNA MATÈRIA · Avaluació per competències
 # ======================================================================
-# Rellena los datos de tu materia sustituyendo todo lo que está entre
-# corchetes [así] por tus propios datos, y luego pega este contenido
-# (o carga directamente este archivo) en la aplicación, en
-# "Importar una materia nueva" → "Validar e importar".
+# Ompli les dades de la teua matèria substituint tot el que està entre
+# claudàtors [així] per les teues dades, i després apega este contingut
+# (o carrega directament este arxiu) en l'aplicació, en
+# «Importar una matèria nova» → «Validar i importar».
 #
-# Las líneas que empiezan por "#", como esta, son solo explicaciones:
-# la aplicación las ignora al importar. Puedes dejarlas, borrarlas, o
-# añadir tus propias notas con "#" delante.
+# Les línies que comencen per "#", com esta, només són explicacions:
+# l'aplicació les ignora en importar. Pots deixar-les, esborrar-les o
+# afegir les teues notes amb "#" davant.
 # ======================================================================
 
-# Nombre de tu materia y el curso al que corresponde este catálogo:
-MATERIA: [Nombre de la materia]
-CURSO: [Curso, p. ej. 2º ESO]
+# Nom de la teua matèria i curs al qual correspon este catàleg:
+MATÈRIA: [Nom de la matèria]
+CURS: [Curs, p. ex. 2n ESO]
 
 # ----------------------------------------------------------------------
-# BLOQUES DE CALIFICACIÓN
-# Son las partes que se combinan para la nota (exámenes, trabajo
-# diario, actitud...). Una línea "Nombre del bloque = porcentaje" por
-# bloque; lo habitual es que los porcentajes sumen 100. Puedes añadir
-# tantos bloques como necesites, o quitar alguno de los dos de ejemplo.
+# BLOCS DE QUALIFICACIÓ
+# Són les parts que es combinen per a la nota (exàmens, treball diari,
+# actitud...). Una línia "Nom del bloc = percentatge" per bloc; el més
+# habitual és que els percentatges sumen 100. Pots afegir tants blocs
+# com necessites, o llevar algun dels dos d'exemple.
 # ----------------------------------------------------------------------
-BLOQUES
-[Nombre del bloque 1, p. ej. Pruebas y exámenes] = [porcentaje, p. ej. 60]
-[Nombre del bloque 2, p. ej. Trabajo diario] = [porcentaje, p. ej. 40]
+BLOCS
+[Nom del bloc 1, p. ex. Proves i exàmens] = [percentatge, p. ex. 60]
+[Nom del bloc 2, p. ex. Treball diari] = [percentatge, p. ex. 40]
 
 # ----------------------------------------------------------------------
-# COMPETENCIAS ESPECÍFICAS Y CRITERIOS DE EVALUACIÓN
-# Cópialos de tu currículum oficial (Real Decreto de enseñanzas
-# mínimas o el decreto de tu comunidad autónoma).
+# COMPETÈNCIES ESPECÍFIQUES I CRITERIS D'AVALUACIÓ
+# Copia'ls del teu currículum oficial (en la Comunitat Valenciana, els
+# decrets de currículum d'ESO i de Batxillerat).
 #
-# Una línea "CEn: título | CÓDIGOS_CC" por cada competencia específica.
-# Códigos de competencias clave disponibles (usa los que correspondan,
-# separados por comas): CCL, CP, STEM, CD, CPSAA, CC, CE, CCEC.
+# Una línia "CEn: títol | CODIS_CC" per cada competència específica.
+# Codis de competències clau disponibles (usa els que corresponguen,
+# separats per comes): CCL, CP, STEM, CD, CPSAA, CC, CE, CCEC.
 #
-# Debajo de cada CE, una línea "n.n: texto" por cada criterio de
-# evaluación asociado, con la numeración de tu currículum.
+# Davall de cada CE, una línia "n.n: text" per cada criteri d'avaluació
+# associat, amb la numeració del teu currículum.
 #
-# Opcional: si quieres que Programación de Aula pueda ofrecerte también
-# los saberes básicos oficiales al elegir los de una Situación de
-# Aprendizaje (en vez de solo el cuadro de texto libre), añade debajo
-# de los criterios de esa CE una línea "SABERES:" seguida de una línea
-# "- texto" por cada saber básico. Es opcional: si no los pones, la
-# materia se importa igual, solo que sin saberes precargados.
+# Opcional: si vols que la Programació d'aula també t'oferisca els
+# sabers bàsics oficials en triar els d'una Situació d'aprenentatge
+# (en compte de només el quadre de text lliure), afig davall dels
+# criteris d'eixa CE una línia "SABERS:" seguida d'una línia "- text"
+# per cada saber bàsic. Si no els poses, la matèria s'importa igual,
+# només que sense sabers precarregats.
 # ----------------------------------------------------------------------
-CE1: [Título de la primera competencia específica] | [CCL, STEM]
-1.1: [Texto del primer criterio de evaluación]
-1.2: [Texto del segundo criterio de evaluación]
-SABERES:
-- [Primer saber básico de esta competencia específica]
-- [Segundo saber básico de esta competencia específica]
+CE1: [Títol de la primera competència específica] | [CCL, STEM]
+1.1: [Text del primer criteri d'avaluació]
+1.2: [Text del segon criteri d'avaluació]
+SABERS:
+- [Primer saber bàsic d'esta competència específica]
+- [Segon saber bàsic d'esta competència específica]
 
-CE2: [Título de la segunda competencia específica] | [STEM, CPSAA]
-2.1: [Texto del primer criterio de evaluación]
-2.2: [Texto del segundo criterio de evaluación]
+CE2: [Títol de la segona competència específica] | [STEM, CPSAA]
+2.1: [Text del primer criteri d'avaluació]
+2.2: [Text del segon criteri d'avaluació]
 
-# Añade tantas competencias específicas (CE3, CE4…) y sus criterios
-# (3.1, 3.2…) como tenga tu materia, siguiendo el mismo patrón.`;
+# Afig tantes competències específiques (CE3, CE4…) i els seus criteris
+# (3.1, 3.2…) com tinga la teua matèria, seguint el mateix patró.`;
 }
 function parseCatalogoTexto(texto){
   const lines=String(texto||"").split(/\r?\n/);
@@ -223,9 +223,9 @@ function parseCatalogoTexto(texto){
     if(!line) return;
     if(line.startsWith("#")) return;
     let m;
-    if((m=line.match(/^MATERIA\s*:\s*(.+)$/i))){ materia=m[1].trim(); modo=null; return; }
-    if((m=line.match(/^CURSO\s*:\s*(.+)$/i))){ curso=m[1].trim(); modo=null; return; }
-    if(/^BLOQUES\s*$/i.test(line)){ modo="bloques"; return; }
+    if((m=line.match(/^MAT[EÈ]RIA\s*:\s*(.+)$/i))){ materia=m[1].trim(); modo=null; return; }
+    if((m=line.match(/^CURSO?\s*:\s*(.+)$/i))){ curso=m[1].trim(); modo=null; return; }
+    if(/^(BLOQUES|BLOCS)\s*$/i.test(line)){ modo="bloques"; return; }
     if(modo==="bloques" && (m=line.match(/^(.+?)\s*=\s*([\d.,]+)\s*%?\s*$/))){
       bloques.push({label:m[1].trim(), peso:Number(m[2].replace(",","."))});
       return;
@@ -241,12 +241,12 @@ function parseCatalogoTexto(texto){
     }
     if((m=line.match(/^(\d+(?:\.\d+)?)\s*:\s*(.+)$/))){
       modo=null;
-      if(!ceActual){ errores.push(`Línea ${n}: hay un criterio ("${line}") antes de definir ninguna competencia específica (una línea "CE1: …").`); return; }
+      if(!ceActual){ errores.push(`Línia ${n}: hi ha un criteri («${line}») abans de definir cap competència específica (una línia «CE1: …»).`); return; }
       ceActual.criterios.push({id:m[1], texto:m[2].trim()});
       return;
     }
-    if(/^SABERES\s*:?\s*$/i.test(line)){
-      if(!ceActual){ errores.push(`Línea ${n}: "SABERES" aparece antes de definir ninguna competencia específica (una línea "CE1: …").`); return; }
+    if(/^(SABERES|SABERS)\s*:?\s*$/i.test(line)){
+      if(!ceActual){ errores.push(`Línia ${n}: «SABERS» apareix abans de definir cap competència específica (una línia «CE1: …»).`); return; }
       modo="saberes";
       return;
     }
@@ -254,7 +254,7 @@ function parseCatalogoTexto(texto){
       ceActual.saberes.push(m[1].trim());
       return;
     }
-    errores.push(`Línea ${n}: no se entiende "${line.length>60?line.slice(0,60)+"…":line}". Revisa el formato.`);
+    errores.push(`Línia ${n}: no s'entén «${line.length>60?line.slice(0,60)+"…":line}». Revisa el format.`);
   });
   return {materia,curso,ces,bloques,erroresFormato:errores};
 }
@@ -263,39 +263,39 @@ function validarCatalogo(obj){
   if(!obj || typeof obj!=="object") return {ok:false, errores:["No se ha podido interpretar el contenido pegado."]};
   const materia=(obj.materia||"").toString().trim();
   const curso=(obj.curso||"").toString().trim();
-  if(!materia) errores.push('Falta el nombre de la materia (línea "MATERIA: …").');
-  if(!curso) errores.push('Falta el curso (línea "CURSO: …").');
+  if(!materia) errores.push('Falta el nom de la matèria (línia «MATÈRIA: …»).');
+  if(!curso) errores.push('Falta el curs (línia «CURS: …»).');
   const ces=Array.isArray(obj.ces)?obj.ces:[];
-  if(!ces.length) errores.push("No se ha definido ninguna competencia específica (CE).");
+  if(!ces.length) errores.push("No s'ha definit cap competència específica (CE).");
   const idsCE=new Set(), idsCriterio=new Set();
   const ccValidos=Object.keys(COMP_CLAVE);
   ces.forEach((ce,i)=>{
     const n=i+1, nombreCE=(ce&&ce.id)||`nº${n}`;
     const id=((ce&&ce.id)||"").toString().trim();
-    if(!id) errores.push(`La competencia específica ${nombreCE} no tiene identificador.`);
-    else if(idsCE.has(id)) errores.push(`El identificador de competencia específica "${id}" está repetido.`);
+    if(!id) errores.push(`La competència específica ${nombreCE} no té identificador.`);
+    else if(idsCE.has(id)) errores.push(`L'identificador de competència específica «${id}» està repetit.`);
     idsCE.add(id||nombreCE);
-    if(!((ce&&ce.titulo||"").toString().trim())) errores.push(`La competencia específica "${nombreCE}" no tiene título.`);
+    if(!((ce&&ce.titulo||"").toString().trim())) errores.push(`La competència específica «${nombreCE}» no té títol.`);
     const cc=Array.isArray(ce&&ce.cc)?ce.cc:[];
-    if(!cc.length) errores.push(`La competencia específica "${nombreCE}" no tiene ninguna competencia clave asociada (CCL, STEM, CD, CP, CPSAA, CC, CE, CCEC).`);
-    cc.forEach(c=>{ if(!ccValidos.includes(c)) errores.push(`"${c}" no es una competencia clave válida en "${nombreCE}" (usa: ${ccValidos.join(", ")}).`); });
+    if(!cc.length) errores.push(`La competència específica «${nombreCE}» no té cap competència clau associada (CCL, STEM, CD, CP, CPSAA, CC, CE, CCEC).`);
+    cc.forEach(c=>{ if(!ccValidos.includes(c)) errores.push(`«${c}» no és una competència clau vàlida en «${nombreCE}» (usa: ${ccValidos.join(", ")}).`); });
     const criterios=Array.isArray(ce&&ce.criterios)?ce.criterios:[];
-    if(!criterios.length) errores.push(`La competencia específica "${nombreCE}" no tiene ningún criterio de evaluación.`);
+    if(!criterios.length) errores.push(`La competència específica «${nombreCE}» no té cap criteri d'avaluació.`);
     criterios.forEach((cr,j)=>{
       const cid=((cr&&cr.id)||"").toString().trim();
-      if(!cid) errores.push(`Un criterio de "${nombreCE}" no tiene identificador.`);
-      else if(idsCriterio.has(cid)) errores.push(`El identificador de criterio "${cid}" está repetido.`);
+      if(!cid) errores.push(`Un criteri de «${nombreCE}» no té identificador.`);
+      else if(idsCriterio.has(cid)) errores.push(`L'identificador de criteri «${cid}» està repetit.`);
       idsCriterio.add(cid||`${nombreCE}.${j+1}`);
-      if(!((cr&&cr.texto||"").toString().trim())) errores.push(`El criterio "${cid||j+1}" de "${nombreCE}" no tiene texto.`);
+      if(!((cr&&cr.texto||"").toString().trim())) errores.push(`El criteri «${cid||j+1}» de «${nombreCE}» no té text.`);
     });
   });
   const bloques=Array.isArray(obj.bloques)?obj.bloques:[];
-  if(!bloques.length) errores.push('No se ha definido ningún bloque de calificación (bloque "BLOQUES").');
+  if(!bloques.length) errores.push('No s\'ha definit cap bloc de qualificació (apartat «BLOCS»).');
   let sumaPesos=0;
   bloques.forEach((b,i)=>{
-    if(!((b&&b.label||"").toString().trim())) errores.push(`El bloque nº${i+1} no tiene nombre.`);
+    if(!((b&&b.label||"").toString().trim())) errores.push(`El bloc núm. ${i+1} no té nom.`);
     const peso=Number(b&&b.peso);
-    if(!isFinite(peso)||peso<0) errores.push(`El bloque "${(b&&b.label)||i+1}" no tiene un porcentaje válido.`);
+    if(!isFinite(peso)||peso<0) errores.push(`El bloc «${(b&&b.label)||i+1}» no té un percentatge vàlid.`);
     else sumaPesos+=peso;
   });
   let aviso=null;
@@ -332,7 +332,7 @@ window.toggleEjemploCatalogo=()=>{
   const visible=pre.style.display!=="none";
   pre.style.display=visible?"none":"block";
   const btn=document.getElementById("catEjemploBtn");
-  if(btn) btn.textContent = visible? "Ver un ejemplo ya relleno" : "Ocultar ejemplo";
+  if(btn) btn.textContent = visible? "Vore un exemple ja omplit" : "Amagar l'exemple";
 };
 window.descargarPlantillaCatalogo=()=>{
   const blob=new Blob([plantillaCatalogoTexto()],{type:"text/plain;charset=utf-8"});
@@ -362,7 +362,7 @@ window.validarEImportarCatalogo=async ()=>{
   const errores=[...erroresFormato, ...val.errores];
   // Los identificadores (CE1, 1.1, CCL…) van dentro del código de los botones: sin comillas, <, > ni &.
   if(obj && Array.isArray(obj.ces) && (idsNoValidos({ces:obj.ces}).length || obj.ces.some(ce=>ce && Array.isArray(ce.cc) && ce.cc.some(c=>/['"<>&\\`]/.test(String(c))))))
-    errores.push("Los identificadores de las competencias y los criterios (CE1, 1.1, CCL…) solo pueden llevar letras, números, puntos y guiones.");
+    errores.push("Els identificadors de les competències i dels criteris (CE1, 1.1, CCL…) només poden portar lletres, números, punts i guions.");
   if(errores.length){
     mostrarResultadoImportacion(`<div class="alert-box" style="border-color:var(--danger);background:#fbeaea;align-items:flex-start">
       <span>⚠️</span>
@@ -460,13 +460,13 @@ function renderGestionCatalogosHTML(){
     <details style="margin-bottom:14px">
       <summary style="cursor:pointer;font-size:13.5px;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--accent)">Com omplir el format (instruccions)</summary>
       <div style="font-size:13.5px;color:var(--ink);margin-top:10px;line-height:1.65">
-        <p>La plantilla descarregable ja porta el format amb marcadors d'exemple, però si prefereixes escriure-ho tu mateix/a, funciona així, una línia per dada:</p>
+        <p>La plantilla descarregable ja porta el format amb marcadors d'exemple, però si preferixes escriure-ho tu mateix/a, funciona així, una línia per dada:</p>
         <ul style="padding-left:18px;margin:6px 0">
-          <li><code>MATERIA: ...</code> i <code>CURSO: ...</code>: el nom de la teua matèria i el curs.</li>
-          <li><code>BLOQUES</code> seguit de línies <code>Nom del bloc = percentatge</code> (convé que sumen 100). Són les parts que es combinen per a la nota: proves, laboratori, quadern…</li>
+          <li><code>MATÈRIA: ...</code> i <code>CURS: ...</code>: el nom de la teua matèria i el curs.</li>
+          <li><code>BLOCS</code> seguit de línies <code>Nom del bloc = percentatge</code> (convé que sumen 100). Són les parts que es combinen per a la nota: proves, laboratori, quadern…</li>
           <li>Una línia <code>CE1: títol de la competència específica | CCL, STEM</code> per cada competència específica del teu currículum. El número pot ser el que vulgues (CE1, CE2…); després de la barra "|" van els codis de les competències clau que treballa (llista a baix).</li>
           <li>Davall de cada CE, una línia <code>1.1: text del criteri</code> per cada criteri d'avaluació associat, amb la numeració del teu currículum (1.1, 1.2, 2.1…).</li>
-          <li><strong>Opcional</strong>: davall dels criteris d'una CE, una línia <code>SABERES:</code> seguida d'una línia <code>- text</code> per cada saber bàsic d'eixa competència. Si els omplis, Programació d'Aula te'ls podrà oferir en triar els sabers d'una Situació d'Aprenentatge, en compte de només el quadre de text lliure.</li>
+          <li><strong>Opcional</strong>: davall dels criteris d'una CE, una línia <code>SABERS:</code> seguida d'una línia <code>- text</code> per cada saber bàsic d'eixa competència. Si els omplis, Programació d'Aula te'ls podrà oferir en triar els sabers d'una Situació d'Aprenentatge, en compte de només el quadre de text lliure.</li>
           <li>Les línies que comencen per <code>#</code> són només comentaris/explicacions: l'aplicació les ignora en importar, així que pots deixar-les, esborrar-les o afegir-ne de teues.</li>
         </ul>
         <p>Les competències específiques i els criteris són els de la teua matèria i curs: pots copiar-los del currículum oficial (en la Comunitat Valenciana, els decrets de currículum d'ESO i de Batxillerat).</p>
@@ -476,7 +476,7 @@ function renderGestionCatalogosHTML(){
         </ul>
       </div>
     </details>
-    <textarea class="in" id="catTexto" style="width:100%;min-height:160px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px" placeholder="MATERIA: ...&#10;CURSO: ...&#10;&#10;BLOQUES&#10;Proves = 70&#10;Laboratori i quadern = 30&#10;&#10;CE1: ... | CCL, STEM&#10;1.1: ...">${esc(state.ui.catImportTexto||"")}</textarea>
+    <textarea class="in" id="catTexto" style="width:100%;min-height:160px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px" placeholder="MATÈRIA: ...&#10;CURS: ...&#10;&#10;BLOCS&#10;Proves = 70&#10;Laboratori i quadern = 30&#10;&#10;CE1: ... | CCL, STEM&#10;1.1: ...">${esc(state.ui.catImportTexto||"")}</textarea>
     <div class="flex" style="margin-top:8px">
       <button class="btn" onclick="validarEImportarCatalogo()">${editando?"Guardar canvis":"Validar i importar"}</button>
       ${editando?`<button class="ghost" style="border:1px solid var(--line)" onclick="cancelarEdicionCatalogo()">Cancel·lar</button>`:`<label class="ghost file">o carregar un arxiu .txt/.json…<input type="file" accept=".txt,.json,text/plain,application/json" style="display:none" onchange="cargarArchivoCatalogo(this)"></label>`}

@@ -57,7 +57,7 @@ function renderNivelTabs() {
       <button class="grupo-tab-del" title="Renombrar nivel ${_tEsc(n)}" data-nivel-rename="${_tEsc(n)}"
         style="opacity:0.4;transition:opacity 0.15s;"
         onmouseenter="this.style.opacity='1'" onmouseleave="this.style.opacity='0.4'">✏️</button>
-      <button class="grupo-tab-del" title="Eliminar nivel ${_tEsc(n)}" data-nivel="${_tEsc(n)}"
+      <button class="grupo-tab-del" title="Eliminar el nivell ${_tEsc(n)}" data-nivel="${_tEsc(n)}"
         style="opacity:0.4;transition:opacity 0.15s;"
         onmouseenter="this.style.opacity='1'" onmouseleave="this.style.opacity='0.4'">✕</button>
     </div>
@@ -278,7 +278,7 @@ function renderGrupoContent(mc, grupoBlock, nivel, grupo, alumnos) {
           onclick="_toggleCompact('${jsAttr(nivel)}','${jsAttr(grupo)}',this)">${window._compactMode?'⊡ Normal':'⊟ Compacto'}</button>
         <button class="btn btn-ghost btn-sm" onclick="openActaOficialMenu('${jsAttr(nivel)}','${jsAttr(grupo)}')">📋 Acta Oficial</button>
         <details class="mas-menu">
-          <summary class="btn btn-ghost btn-sm" title="Más herramientas del grupo">⋯ Más${_getAsistenciaIndicator(nivel, grupo) || ((window._obsGrupoData||{})[`${nivel}-${grupo}`] ? ' <span class="mas-punto"></span>' : '')}</summary>
+          <summary class="btn btn-ghost btn-sm" title="Més eines del grup">⋯ Més${_getAsistenciaIndicator(nivel, grupo) || ((window._obsGrupoData||{})[`${nivel}-${grupo}`] ? ' <span class="mas-punto"></span>' : '')}</summary>
           <div class="mas-menu-lista" role="menu">
             <button role="menuitem" onclick="selectNivel('__actasnooficiales__')" title="Las Actas I/II/Final de todos los grupos se gestionan en su propia pestaña">🗂️ Actas no Oficiales</button>
             <button role="menuitem" onclick="openAsistencia('${jsAttr(nivel)}','${jsAttr(grupo)}')">👥 Assistència a la sessió${_getAsistenciaIndicator(nivel, grupo)}</button>

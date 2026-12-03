@@ -316,7 +316,7 @@ let EE_DB_PROMISE = null;
 function eeDbOpen() {
   if (EE_DB_PROMISE) return EE_DB_PROMISE;
   EE_DB_PROMISE = new Promise((resolve, reject) => {
-    if (!('indexedDB' in window)) return reject(new Error('IndexedDB no està disponible en aquest navegador.'));
+    if (!('indexedDB' in window)) return reject(new Error('IndexedDB no està disponible en este navegador.'));
     const req = indexedDB.open('editorExamenesDB', 1);
     req.onupgradeneeded = () => {
       const db = req.result;

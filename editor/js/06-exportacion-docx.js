@@ -356,7 +356,7 @@ function openDocxOptions() {
   const rows = h('input', { type: 'checkbox', checked: true });
   const paragraphs = h('input', { type: 'checkbox', checked: true });
   openDialog('Opcions d\'exportació a Word', h('div', {},
-    h('p', { style: { marginTop: 0 } }, 'El document serà editable. Com que Word recompon el text de manera diferent del navegador, aquestes opcions prioritzen una paginació llegible.'),
+    h('p', { style: { marginTop: 0 } }, 'El document serà editable. Com que Word recompon el text de manera diferent del navegador, estes opcions prioritzen una paginació llegible.'),
     h('label', { class: 'chk' }, breaks, 'Respectar els salts de pàgina definits en l\'editor'),
     h('label', { class: 'chk' }, rows, 'Evitar que una fila de taula es dividisca entre pàgines'),
     h('label', { class: 'chk' }, paragraphs, 'Mantindre juntes les línies de cada paràgraf quan siga possible'),

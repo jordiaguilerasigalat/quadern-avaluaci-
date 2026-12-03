@@ -77,7 +77,7 @@ window.exportarCifrada=async()=>{
   let txt;
   try{ const _exC=exTodosSync()||await exLeerTodos(); txt=await cifrarTexto(JSON.stringify(_exC.length?{...state,_examenesDiseno:_exC}:state),pass); }catch(e){ mostrarAviso("No se ha podido cifrar: "+(e.message||e)); return; }
   const d=new Date(), pad=n=>String(n).padStart(2,"0");
-  const nombre=`copia-cuaderno-CIFRADA-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.json`;
+  const nombre=`copia-quadern-XIFRADA-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.json`;
   const blob=new Blob([txt],{type:"application/json"});
   // Botón aparte para guardar: en iPad el menú Compartir exige un toque "fresco".
   const div=document.createElement("div"); div.className="modal-overlay"; div.style.zIndex="1500";

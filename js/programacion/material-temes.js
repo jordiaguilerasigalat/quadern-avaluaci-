@@ -125,10 +125,10 @@ function materialExamensCursHTML(clau,n,obert,editor){
   const temes=Object.keys(mat).filter(k=>k!=="globals").sort((a,b)=>a-b).concat(["globals"])
     .map(k=>[k,(mat[k]||[]).filter(materialEsExamen)]).filter(([,a])=>a.length);
   const total=temes.reduce((a,[,v])=>a+v.length,0); if(!total) return "";
-  const obrir=it=>editor&&it.ed? `<button class="ghost" style="border:1px solid var(--line);padding:2px 8px;font-size:12px" title="Carrega aquest examen en el disseny, separat en preguntes i apartats, per a editar-lo" onclick="exObrirMaterial('${esc(clau)}','${esc(it.f)}')">✏️ Obrir a l'editor</button>` : "";
+  const obrir=it=>editor&&it.ed? `<button class="ghost" style="border:1px solid var(--line);padding:2px 8px;font-size:12px" title="Carrega este examen en el disseny, separat en preguntes i apartats, per a editar-lo" onclick="exObrirMaterial('${esc(clau)}','${esc(it.f)}')">✏️ Obrir a l'editor</button>` : "";
   const llista=a=>`<div class="flex" style="flex-wrap:wrap;gap:6px 10px;margin:4px 0 2px">${a.map(it=>`<span class="flex" style="gap:4px;align-items:center"><a class="chip" style="text-decoration:none" href="docs/material/${esc(clau)}/${esc(it.f)}" target="_blank" rel="noopener" title="Obrir l'original (${/\.docx?$/i.test(it.f)?"Word":"PDF"}) · ${esc(it.t)}${it.a?" · Autoria: "+esc(it.a):""}${materialMida(it.kb)}">${/\.docx?$/i.test(it.f)?"📄":"📝"} ${esc(it.t)}${materialAutorHTML(it)}</a>${obrir(it)}</span>`).join("")}</div>`;
   return `<details ${obert?"open":""} style="padding:8px 0;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;font-weight:600;font-size:13.5px">${esc(MATERIAL_CURSOS[clau])} · ${total} exàmens</summary>
-    ${temes.map(([k,a])=>`<details ${obert&&k===n?"open":""} style="margin:6px 0 0 14px"><summary style="cursor:pointer;font-size:13px">${k==="globals"?"Recuperacions i finals":esc(nomTema(k))} (${a.length})${obert&&k===n?" · <strong>tema d'aquest examen</strong>":""}</summary>${llista(a)}</details>`).join("")}
+    ${temes.map(([k,a])=>`<details ${obert&&k===n?"open":""} style="margin:6px 0 0 14px"><summary style="cursor:pointer;font-size:13px">${k==="globals"?"Recuperacions i finals":esc(nomTema(k))} (${a.length})${obert&&k===n?" · <strong>tema d'este examen</strong>":""}</summary>${llista(a)}</details>`).join("")}
   </details>`;
 }
 function materialExamensHTML(clau,n,editor){

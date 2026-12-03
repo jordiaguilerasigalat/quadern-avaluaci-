@@ -114,7 +114,7 @@ function grafiquesGrupHTML(grupo){
         +svgBarres(etq,series,{aria:"Mitjana de cada grup per avaluació"})
         +`<div class="flex" style="gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:4px">${series.map(s=>`<span class="flex" style="gap:5px;align-items:center"><svg width="12" height="12" aria-hidden="true"><rect width="12" height="12" rx="2" class="${s.classe}"/></svg>${esc(s.nom)}</span>`).join("")}</div>`;
     }
-    return `<p class="sub" style="margin:6px 0 10px">Passa el ratolí (o toca) una barra per a veure'n el valor.</p>
+    return `<p class="sub" style="margin:6px 0 10px">Passa el ratolí (o toca) una barra per a vore'n el valor.</p>
       <h3 class="grH">Mitjana i aprovats per avaluació</h3>${s1}
       <h3 class="grH">Mitjana de cada activitat, en ordre</h3>${s2}
       <h3 class="grH">Competències específiques del grup</h3>${s3}${s4}`;

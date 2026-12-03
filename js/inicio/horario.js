@@ -385,7 +385,7 @@ function hoyTarjetaHTML(){
   const vacio=festivo?`🎉 Hui és festiu${festivo.etiqueta?": "+esc(festivo.etiqueta):""}.`:finde?"Cap de setmana: no hi ha classes.":hayHorario?"Hui no tens res en l'horari.":"";
   return `<div class="card" style="border-left:4px solid var(--accent);padding:14px 18px">
     <div class="flex" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-      <strong style="font-size:14.5px;color:var(--accent-texto)">📌 Avui · ${esc(fechaLarga.charAt(0).toUpperCase()+fechaLarga.slice(1))}</strong>
+      <strong style="font-size:14.5px;color:var(--accent-texto)">📌 Hui · ${esc(fechaLarga.charAt(0).toUpperCase()+fechaLarga.slice(1))}</strong>
       ${hayHorario?"":`<button class="ghost small" style="border:1px solid var(--line)" onclick="homeTabActual='horario';homeSecciones.calendario=true;render()">🗓️ Ompli el teu horari per a vore ací les teues classes</button>`}
     </div>
     ${chips?`<div class="flex" style="gap:8px;margin-top:10px;flex-wrap:wrap">${chips}</div>`:""}

@@ -67,7 +67,7 @@
     var ids={}; P.forEach(function(c){ ids[c.id]=1; });
     var hiHaMes=T.some(function(c){ return !ids[c.id]; });
     var L=(critTots||!P.length)? (T.length?T:P) : P.concat(T.filter(function(c){ return !ids[c.id]&&cur.indexOf(c.id)>=0; }));
-    var box=h('div',{class:'sec'},h('h3',{},'Criteris d\'avaluació'),h('small',{class:'hint'},'Es vincularan a aquesta pregunta (i a les seues subpreguntes) en importar a la rúbrica.'));
+    var box=h('div',{class:'sec'},h('h3',{},'Criteris d\'avaluació'),h('small',{class:'hint'},'Es vincularan a esta pregunta (i a les seues subpreguntes) en importar a la rúbrica.'));
     if(hiHaMes && P.length) box.append(h('div',{class:'tools',style:{margin:'6px 0'}},
       h('button',{class:'btn sm',type:'button','aria-pressed':critTots?'true':'false',onclick:function(){ critTots=!critTots; renderSide(); }},
         critTots?'Només els previstos en la Programació ('+P.length+')':'Mostrar tots els criteris ('+T.length+')')));

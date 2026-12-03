@@ -329,7 +329,7 @@ function agImprimirMesHTML(mesStr,tamano){
     button{padding:8px 16px;font-size:14px;cursor:pointer;border-radius:8px;border:1px solid #ccc}
     @media print{ .btnbar{display:none} }
   </style></head><body>
-  <div class="btnbar"><button onclick="window.print()">Imprimir / Guardar com a PDF</button> <button onclick="window.close()" style="background:#eee;color:#333">✕ Cerrar</button></div>
+  <div class="btnbar"><button onclick="window.print()">Imprimir / Guardar com a PDF</button> <button onclick="window.close()" style="background:#eee;color:#333">✕ Tancar</button></div>
   <div class="ap-banda">
     <div>
       ${centro?`<div class="ap-centro">${centro}</div>`:""}
@@ -346,7 +346,7 @@ function agImprimirMesHTML(mesStr,tamano){
 }
 window.agImprimirMes=(tamano)=>{
   const mesStr=agMesActual();
-  mostrarImprimible(agImprimirMesHTML(mesStr,tamano),"Calendario "+mesStr);
+  mostrarImprimible(agImprimirMesHTML(mesStr,tamano),"Calendari "+mesStr);
 };
 /* ---- Vista grande del mes (modal a pantalla completa) ---- */
 window.agAbrirModalMesGrande=()=>{ state.ui.agModalMesGrande=true; save(); render(); };
@@ -372,7 +372,7 @@ function agModalMesGrandeHTML(){
     }).join("");
     const clases=[esFinde?"agg-finde":"", c.esHoy?"agg-hoy":"", c.esFestivo?"agg-festivo":""].filter(Boolean).join(" ");
     return `<div class="agg-cell ${clases}" onclick="agCerrarModalMesGrande();agSeleccionarDia('${c.fecha}')">
-      <div class="agg-daynum">${c.dia}${c.esFestivo?` <span class="agg-festivo-tag">Festivo</span>`:""}</div>
+      <div class="agg-daynum">${c.dia}${c.esFestivo?` <span class="agg-festivo-tag">Festiu</span>`:""}</div>
       ${items}
     </div>`;
   };
@@ -456,7 +456,7 @@ function agImprimirAnioHTML(anio){
       <table><thead><tr>${AG_DIAS.map(d=>`<th>${d}</th>`).join("")}</tr></thead><tbody>${filas.join("")}</tbody></table>
     </div>`);
   }
-  const leyenda=`<span class="ay-leyenda-item"><span class="ay-dot" style="background:rgba(220,38,38,.5)"></span>Festivo</span>` + AG_TIPOS.map(t=>`<span class="ay-leyenda-item"><span class="ay-dot" style="background:${t.color}"></span>${esc(t.label)}</span>`).join("");
+  const leyenda=`<span class="ay-leyenda-item"><span class="ay-dot" style="background:rgba(220,38,38,.5)"></span>Festiu</span>` + AG_TIPOS.map(t=>`<span class="ay-leyenda-item"><span class="ay-dot" style="background:${t.color}"></span>${esc(t.label)}</span>`).join("");
   return `<!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><title>Calendari anual ${anio}</title>
   <style>
     @page{ size: A4 landscape; margin: 1.1cm; }
@@ -480,16 +480,16 @@ function agImprimirAnioHTML(anio){
     button{padding:8px 16px;font-size:14px;cursor:pointer;border-radius:8px;border:1px solid #ccc}
     @media print{ .btnbar{display:none} }
   </style></head><body>
-  <div class="btnbar"><button onclick="window.print()">Imprimir / Guardar com a PDF</button> <button onclick="window.close()" style="background:#eee;color:#333">✕ Cerrar</button></div>
+  <div class="btnbar"><button onclick="window.print()">Imprimir / Guardar com a PDF</button> <button onclick="window.close()" style="background:#eee;color:#333">✕ Tancar</button></div>
   ${centro?`<div class="ay-centro">${centro}</div>`:""}
-  <h1>🗓️ Calendario ${anio}</h1>
+  <h1>🗓️ Calendari ${anio}</h1>
   <div class="ay-leyenda">${leyenda}</div>
   <div class="ay-grid">${meses.join("")}</div>
   </body></html>`;
 }
 window.agImprimirAnio=()=>{
   const anio=Number(agMesActual().slice(0,4));
-  mostrarImprimible(agImprimirAnioHTML(anio),"Calendario "+anio);
+  mostrarImprimible(agImprimirAnioHTML(anio),"Calendari "+anio);
 };
 function agFiltroSelectHTML(){
   return `<div class="flex" style="gap:8px;flex-wrap:wrap;align-items:center">

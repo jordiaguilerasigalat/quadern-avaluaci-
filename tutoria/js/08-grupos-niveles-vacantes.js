@@ -1384,11 +1384,11 @@ function computeVacantes(propField) {
     const prev   = prevNivel ? alumnosDe(prevNivel) : [];
     const propio = alumnosDe(target);
     const promueven = prev.filter(a => esPromo(a) && !saleDelCentro(a));
-    const repeteixen   = propio.filter(a => esRepite(a) && !saleDelCentro(a));
+    const repetixen   = propio.filter(a => esRepite(a) && !saleDelCentro(a));
     const regProm = promueven.filter(a => destOf(a) !== divDest);
-    const regRep  = repeteixen.filter(a => destOf(a) !== divDest);
+    const regRep  = repetixen.filter(a => destOf(a) !== divDest);
     const divTot  = promueven.filter(a => destOf(a) === divDest).length
-                  + repeteixen.filter(a => destOf(a) === divDest).length;
+                  + repetixen.filter(a => destOf(a) === divDest).length;
     const reg = [...regProm, ...regRep];
     const cast = reg.filter(a => lang(a) === 'cast').length;
     const val  = reg.filter(a => lang(a) === 'val').length;
@@ -1396,7 +1396,7 @@ function computeVacantes(propField) {
     const fueraFPB = prev.filter(a => esPromo(a) && saleDelCentro(a)).length;
     return {
       target, prevNivel,
-      promueven: regProm.length, repeteixen: regRep.length, total: reg.length,
+      promueven: regProm.length, repetixen: regRep.length, total: reg.length,
       cast, val, sinVoto, castU: ceil(cast, rESO), valU: ceil(val, rESO),
       divTot, divLabel, divUnits: divTot > 0 ? 1 : 0, fueraFPB
     };
@@ -1487,7 +1487,7 @@ function renderVacantes() {
         </div>
         <div style="padding:7px 14px 2px;font-size:11px;color:var(--text2);display:flex;gap:12px;flex-wrap:wrap">
           <span>↑ ${r.promueven} promocionan de ${_tEsc(r.prevNivel)}</span>
-          <span style="color:var(--red)">↻ ${r.repiten} repeteixen</span>
+          <span style="color:var(--red)">↻ ${r.repiten} repetixen</span>
           ${r.fueraFPB?`<span style="color:var(--orange)">→ ${r.fueraFPB} a FPB (no computan)</span>`:''}
         </div>
         <div class="nivel-summary-rows">
@@ -1523,16 +1523,16 @@ function renderVacantes() {
       </div>
       <div style="padding:7px 14px 2px;font-size:11px;color:var(--text2);display:flex;gap:12px;flex-wrap:wrap">
         <span>🏫 ${p.nuCast + p.nuVal} nueva entrada (manual)</span>
-        <span style="color:var(--red)">↻ ${p.rep1Cast + p.rep1Val} repeteixen 1º ESO</span>
+        <span style="color:var(--red)">↻ ${p.rep1Cast + p.rep1Val} repetixen 1º ESO</span>
       </div>
       <div class="nivel-summary-rows">
         <div class="nivel-summary-row">
-          <span class="ns-label">🟦 Castellano <span style="color:var(--text3);font-weight:400">(${p.nuCast} nous + ${p.rep1Cast} repeteixen)</span></span>
+          <span class="ns-label">🟦 Castellano <span style="color:var(--text3);font-weight:400">(${p.nuCast} nous + ${p.rep1Cast} repetixen)</span></span>
           <span class="ns-num" style="color:var(--accent)">${p.cast}</span>
           <span class="ns-pct" style="min-width:60px;color:var(--accent);font-weight:700">${p.castU} unid.</span>
         </div>
         <div class="nivel-summary-row">
-          <span class="ns-label">🟩 Valenciano <span style="color:var(--text3);font-weight:400">(${p.nuVal} nous + ${p.rep1Val} repeteixen${p.rep1SinVoto?`, ${p.rep1SinVoto} sin voto`:''})</span></span>
+          <span class="ns-label">🟩 Valenciano <span style="color:var(--text3);font-weight:400">(${p.nuVal} nous + ${p.rep1Val} repetixen${p.rep1SinVoto?`, ${p.rep1SinVoto} sin voto`:''})</span></span>
           <span class="ns-num" style="color:var(--green)">${p.val}</span>
           <span class="ns-pct" style="min-width:60px;color:var(--green);font-weight:700">${p.valU} unid.</span>
         </div>
@@ -1689,8 +1689,8 @@ function printVacantes() {
           <tbody>
             ${bachRow('1º Bach. Científico', `Titulan 4º ESO: ${b.cient.tit}  +  externos: ${b.cient.ext}`, b.cient.total, b.cient.units)}
             ${bachRow('1º Bach. Humanístico-Social', `Titulan 4º ESO: ${b.hs.tit}  +  externos: ${b.hs.ext}`, b.hs.total, b.hs.units)}
-            ${bachRow('2º Bach. Científico', `Promocionan 1º Bach.: ${s.cient.prom}  +  repeteixen: ${s.cient.rep}`, s.cient.total, s.cient.units)}
-            ${bachRow('2º Bach. Humanístico-Social', `Promocionan 1º Bach.: ${s.hs.prom}  +  repeteixen: ${s.hs.rep}`, s.hs.total, s.hs.units)}
+            ${bachRow('2º Bach. Científico', `Promocionan 1º Bach.: ${s.cient.prom}  +  repetixen: ${s.cient.rep}`, s.cient.total, s.cient.units)}
+            ${bachRow('2º Bach. Humanístico-Social', `Promocionan 1º Bach.: ${s.hs.prom}  +  repetixen: ${s.hs.rep}`, s.hs.total, s.hs.units)}
           </tbody>
         </table>
       </div>`;

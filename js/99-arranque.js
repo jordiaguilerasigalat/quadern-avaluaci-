@@ -80,7 +80,7 @@ _ultimoDatosStr=_datosSinUI();
       _idbJsonPendiente=JSON.stringify(state); await volcarEspejoIDB();
     }
     if(resumenEstado(state).total>0 && Date.now()-(state._ultimaCopiaAuto||0)>=COPIA_AUTO_INTERVALO_MS){
-      await crearCopiaAuto("Al abrir la app");
+      await crearCopiaAuto("En obrir l'app");
     }
   }catch(e){ saveState.idbOk=false; actualizarAvisoGuardado(); }
 })();

@@ -5,7 +5,7 @@
    Per a les activitats amb rúbrica per nivells (Deures, Laboratori, Actitud,
    Dossier, Treballs… de la pestanya Activitats). L'alumnat valora el seu
    treball (autoavaluació) o el d'un company/a (coavaluació) amb la mateixa
-   rúbrica, sense veure cap nota. Dues maneres de recollir-ho, sense servidor:
+   rúbrica, sense vore cap nota. Dues maneres de recollir-ho, sense servidor:
    - «Passar el dispositiu»: pantalla completa en este dispositiu; cada alumne/a
      toca el seu nom, tria el nivell de cada fila i l'envia.
    - «Enllaç per als mòbils»: tools/autoavaluacio.html amb la rúbrica dins de
@@ -92,7 +92,7 @@ function aaTargetaHTML(grupo,act,al){
       <strong>🪞 Autoavaluació i coavaluació</strong><span class="sub" style="margin:0">${resum}</span>
       <button class="ghost small" style="border:1px solid var(--line)" aria-expanded="true" onclick="aaObrir(false)">Plegar</button>
     </div>
-    <p class="sub" style="margin:6px 0">L'alumnat valora amb esta mateixa rúbrica, sense veure cap nota. No canvia la teua correcció: ho veus ací al costat i, si vols, ho copies.</p>
+    <p class="sub" style="margin:6px 0">L'alumnat valora amb esta mateixa rúbrica, sense vore cap nota. No canvia la teua correcció: ho veus ací al costat i, si vols, ho copies.</p>
     <div class="flex" style="gap:6px;flex-wrap:wrap">
       <button class="btn small" onclick="aaKiosc('${escJS(act.id)}','auto')">📱 Passar el dispositiu: autoavaluació</button>
       <button class="btn small" onclick="aaKiosc('${escJS(act.id)}','co')">📱 Passar el dispositiu: coavaluació</button>

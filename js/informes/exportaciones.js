@@ -40,7 +40,7 @@ window.exportarCSVGrupo = () => {
    const u = URL.createObjectURL(blob); 
    const a = document.createElement("a");
    a.href = u; 
-   a.download = `notas-${grupo.nombre.replace(/[^a-z0-9]+/gi,"-").toLowerCase()}-trim${trim+1}.csv`; 
+   a.download = `notes-${grupo.nombre.replace(/[^a-z0-9]+/gi,"-").toLowerCase()}-${trim+1}a-av.csv`; 
    a.click(); 
    URL.revokeObjectURL(u);
 };
